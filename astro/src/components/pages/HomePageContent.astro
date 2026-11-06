@@ -1,0 +1,10 @@
+---
+import { pages } from "../../data/pages.js";
+
+const { lang } = Astro.props;
+const page = pages[lang] ?? pages.ru;
+---
+
+<section>
+  <h1>{page.home.text}</h1>
+</section>

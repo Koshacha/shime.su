@@ -1,0 +1,30 @@
+---
+import { casePath, href } from "../i18n/index.js";
+
+const { project, lang } = Astro.props;
+const url = href(casePath(project.id, lang));
+---
+
+<article>
+  {
+    project.image && (
+      <a href={url}>
+        <img
+          src={project.image}
+          alt={project.title}
+          width="410"
+          height="192"
+          loading="lazy"
+        />
+      </a>
+    )
+  }
+
+  <h2>
+    <a href={url}>{project.title}</a>
+  </h2>
+
+  <p>{project.description}</p>
+
+  {project.year && <p>{project.year}</p>}
+</article>

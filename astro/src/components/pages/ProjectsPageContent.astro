@@ -1,0 +1,34 @@
+---
+import { getCollection } from "astro:content";
+import ProjectCard from "../ProjectCard.astro";
+import { useTranslations } from "../../i18n/index.js";
+
+const { lang } = Astro.props;
+const { t } = useTranslations(lang);
+
+const collection = lang === "en" ? "casesEn" : "casesRu";
+const entries = await getCollection(collection);
+
+const projects = entries
+  .filter((entry) => entry.data.published !== false)
+  .map((entry) => ({ id: entry.id, ...entry.data }))
+  .sort(
+    (a, b) =>
+      Number(b.year ?? 0) - Number(a.year ?? 0) ||
+      String(a.title).localeCompare(String(b.title))
+  );
+---
+
+<section>
+  <h1>{t("projects.title")}</h1>
+
+  <ul>
+    {
+      projects.map((project) => (
+        <li>
+          <ProjectCard project={project} lang={lang} />
+        </li>
+      ))
+    }
+  </ul>
+</section>

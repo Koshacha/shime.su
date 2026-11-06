@@ -1,0 +1,29 @@
+---
+import {
+  href,
+  localeNames,
+  locales,
+  switchLocalePath,
+} from "../i18n/index.js";
+
+const { lang, path } = Astro.props;
+---
+
+<nav aria-label="Language">
+  <ul>
+    {
+      locales.map((code) => (
+        <li>
+          <a
+            href={href(switchLocalePath(path, code))}
+            hreflang={code}
+            lang={code}
+            aria-current={code === lang ? "page" : undefined}
+          >
+            {localeNames[code]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

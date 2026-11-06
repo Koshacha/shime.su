@@ -1,0 +1,16 @@
+---
+import ContactsBlock from "./ContactsBlock.astro";
+import { useTranslations } from "../i18n/index.js";
+import { site } from "../data/site.js";
+
+const { lang } = Astro.props;
+const { t } = useTranslations(lang);
+---
+
+<footer>
+  <p>{t("footer.updated")}: {site.updateDate}</p>
+
+  <a href="#top">{t("footer.back-to-top")}</a>
+
+  <ContactsBlock lang={lang} />
+</footer>

@@ -1,0 +1,22 @@
+---
+const { item } = Astro.props;
+---
+
+<article>
+  <p>{item.period}</p>
+
+  <h3>{item.company}</h3>
+  <p>{item.position}</p>
+
+  <p>{item.intro}</p>
+
+  {
+    item.description?.length > 0 && (
+      <ul>
+        {item.description.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    )
+  }
+</article>

@@ -1,0 +1,40 @@
+---
+import TheHeader from "../components/TheHeader.astro";
+import TheFooter from "../components/TheFooter.astro";
+import { defaultLocale, locales } from "../i18n/index.js";
+import { site } from "../data/site.js";
+
+const {
+  title,
+  description,
+  lang: langProp,
+  path,
+  showFooter = true,
+} = Astro.props;
+
+// The language of the page can be passed explicitly by each page,
+// or derived from the URL through Astro's built-in i18n support.
+const lang = locales.includes(langProp)
+  ? langProp
+  : Astro.currentLocale ?? defaultLocale;
+
+const currentPath = path ?? Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="yandex-verification" content={site.yandexVerification} />
+  </head>
+  <body id="top">
+    <TheHeader lang={lang} path={currentPath} />
+    <main>
+      <slot />
+    </main>
+    {showFooter && <TheFooter lang={lang} />}
+  </body>
+</html>

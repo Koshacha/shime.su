@@ -1,0 +1,12 @@
+---
+import { useTranslations } from "../../i18n/index.js";
+
+const { lang } = Astro.props;
+const { t } = useTranslations(lang);
+---
+
+<section>
+  <h1>{t("posts.title")}</h1>
+
+  <p>{t("posts.empty")}</p>
+</section>

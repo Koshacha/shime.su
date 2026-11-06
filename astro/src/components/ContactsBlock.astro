@@ -1,0 +1,29 @@
+---
+import { useTranslations } from "../i18n/index.js";
+import { contacts } from "../data/site.js";
+
+const { lang } = Astro.props;
+const { t } = useTranslations(lang);
+---
+
+<details>
+  <summary>{t("footer.contact")}</summary>
+
+  <div>
+    <p>Email</p>
+    <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+  </div>
+
+  <div>
+    <p>{t("contacts.elsewhere")}</p>
+    <ul>
+      {
+        contacts.elsewhereLinks.map((link) => (
+          <li>
+            <a href={link.value}>{link.name}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</details>

@@ -1,0 +1,15 @@
+import { defineConfig } from "astro/config";
+
+// URL scheme is preserved from the source Nuxt project:
+//   strategy "prefix_except_default", defaultLocale "ru"
+//   RU: /, /cases, /cases/<case>, /experience, /me, /posts
+//   EN: /en, /en/cases, /en/cases/<case>, /en/experience, /en/me, /en/posts
+export default defineConfig({
+  i18n: {
+    defaultLocale: "ru",
+    locales: ["ru", "en"],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+});

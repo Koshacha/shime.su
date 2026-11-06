@@ -1,0 +1,19 @@
+---
+import WorkItem from "../WorkItem.astro";
+import { useTranslations } from "../../i18n/index.js";
+import { workExperience } from "../../data/work.js";
+
+const { lang } = Astro.props;
+const { t } = useTranslations(lang);
+const items = workExperience[lang] ?? workExperience.ru;
+---
+
+<section>
+  <h1>{t("work.title")}</h1>
+
+  {
+    items.map((item) => (
+      <WorkItem item={item} />
+    ))
+  }
+</section>

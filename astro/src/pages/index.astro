@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HomePageContent from "../components/pages/HomePageContent.astro";
+import { pages } from "../data/pages.js";
+
+const lang = "ru";
+const meta = pages[lang].home;
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  lang={lang}
+  path="/"
+>
+  <HomePageContent lang={lang} />
+</BaseLayout>

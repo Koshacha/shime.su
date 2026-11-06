@@ -1,0 +1,21 @@
+---
+import Navigation from "./Navigation.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { href, localizePath, useTranslations } from "../i18n/index.js";
+
+const { lang, path } = Astro.props;
+const { t } = useTranslations(lang);
+---
+
+<header>
+  <a href={href(localizePath("/", lang))}>
+    <span>示す</span>
+    <span>[shimesu]</span>
+  </a>
+
+  <Navigation lang={lang} path={path} />
+
+  <LanguageSwitcher lang={lang} path={path} />
+
+  <a href={t("resume")}>{t("nav.resume")}</a>
+</header>

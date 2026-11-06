@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { pages } from "../data/pages.js";
+import { useTranslations } from "../i18n/index.js";
+
+// A static Astro project produces a single 404 page, so it uses the
+// default locale (Russian) content from the source error page.
+const lang = "ru";
+const meta = pages[lang].notFound;
+const { t } = useTranslations(lang);
+---
+
+<BaseLayout title={meta.title} lang={lang} path="/404" showFooter={false}>
+  <section>
+    <h1>404</h1>
+    <p>見つかりません</p>
+    <p>{t("not-found.title")}</p>
+    <a href="/">{t("not-found.button")}</a>
+  </section>
+</BaseLayout>

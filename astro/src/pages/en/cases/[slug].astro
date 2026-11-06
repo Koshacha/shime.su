@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { casePath } from "../../../i18n/index.js";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("casesEn");
+
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const lang = "en";
+const title = entry.data.title;
+const description = entry.data.seoDescription ?? entry.data.description ?? "";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang={lang}
+  path={casePath(entry.id, lang)}
+>
+  <article>
+    <Content />
+  </article>
+</BaseLayout>

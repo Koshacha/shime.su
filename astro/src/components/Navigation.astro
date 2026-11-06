@@ -1,0 +1,34 @@
+---
+import { href, localizePath, stripLocale, useTranslations } from "../i18n/index.js";
+
+const { lang, path } = Astro.props;
+const { t } = useTranslations(lang);
+
+// Navigation entries mirror the source `navigation: true` content pages.
+const items = [
+  { key: "home", path: "/" },
+  { key: "cases", path: "/cases" },
+  { key: "experience", path: "/experience" },
+  { key: "posts", path: "/posts" },
+];
+
+const stripped = stripLocale(path).replace(/\/$/, "") || "/";
+const current = stripped.startsWith("/cases") ? "/cases" : stripped;
+---
+
+<nav>
+  <ul>
+    {
+      items.map((item) => (
+        <li>
+          <a
+            href={href(localizePath(item.path, lang))}
+            aria-current={item.path === current ? "page" : undefined}
+          >
+            {t(`nav.${item.key}`)}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
