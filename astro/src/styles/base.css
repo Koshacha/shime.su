@@ -1,0 +1,65 @@
+/*
+ * Global typography and shared primitives.
+ *
+ * `body` reproduces `app/app.vue` (`min-h-screen flex flex-col text-lg`) plus
+ * the `body` rule from `tailwind.css` (colours, smoothing) and the inherited
+ * `font-neue` / `bg-neutral-900` classes that were set on <body>.
+ */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  font-family: var(--font-neue);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 400;
+  color: var(--color-text-primary);
+  background-color: var(--color-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tailwind's `container` utility as used by the header and footer:
+   full width, capped at each breakpoint, centred */
+.container {
+  width: 100%;
+  margin-inline: auto;
+
+  @media (min-width: 640px) {
+    max-width: 640px;
+  }
+
+  @media (min-width: 768px) {
+    max-width: 768px;
+  }
+
+  @media (min-width: 1024px) {
+    max-width: 1024px;
+  }
+
+  @media (min-width: 1280px) {
+    max-width: 1280px;
+  }
+
+  @media (min-width: 1536px) {
+    max-width: 1536px;
+  }
+}
+
+/* `TheButton.vue`: inline-flex items-center px-4 py-2 text-primary
+   rounded-full font-medium + variant colours */
+.button {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  color: var(--color-primary);
+  background-color: var(--color-accent);
+}
+
+.button--secondary {
+  color: var(--color-text-secondary);
+  background-color: var(--color-secondary);
+  border: var(--border-hairline);
+}

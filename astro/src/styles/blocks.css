@@ -1,0 +1,115 @@
+/*
+ * `content/WorkItem.vue` and `error.vue`.
+ */
+
+/* `relative` */
+.work-item {
+  position: relative;
+}
+
+/* `text-accent font-medium` inside `mb-4`
+   (scoped so the `.page__content p` prose rule does not take over) */
+.work-item .work-item__period {
+  margin-block-end: var(--space-4);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+/* `text-2xl font-bold font-neue mb-1 text-text-primary` */
+.work-item__company {
+  margin-block-end: var(--space-1);
+  font-family: var(--font-neue);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-2xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* `text-xl font-neue text-text-secondary mb-2` */
+.work-item .work-item__position {
+  margin-block-end: var(--space-2);
+  font-family: var(--font-neue);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  color: var(--color-text-secondary);
+}
+
+/* `mb-2` intro paragraph */
+.work-item .work-item__intro {
+  margin-block-end: var(--space-2);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  color: var(--color-text-secondary);
+}
+
+/* `space-y-1 text-sm` */
+.work-item__list {
+  font-size: var(--text-sm);
+
+  & > * + * {
+    margin-block-start: var(--space-1);
+  }
+}
+
+/* `error.vue`: `flex items-center justify-center px-6 pt-24 md:pt-0`
+   around a `text-center` block */
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block-start: var(--space-24);
+  padding-inline: var(--space-6);
+
+  @media (min-width: 768px) {
+    padding-block-start: 0;
+  }
+}
+
+.error__body {
+  text-align: center;
+}
+
+/* `font-neue text-8xl font-bold text-accent mb-4`
+   (scoped so the `.page__content h1` prose rule does not take over) */
+.error .error__code {
+  margin-block-end: var(--space-4);
+  font-family: var(--font-neue);
+  font-size: var(--text-8xl);
+  line-height: var(--leading-8xl);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* `text-6xl font-semibold text-text-primary mb-6` */
+.error .error__title {
+  margin-block-end: var(--space-6);
+  font-size: var(--text-6xl);
+  line-height: var(--leading-6xl);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* `text-text-secondary text-xl mb-8` */
+.error .error__message {
+  margin-block-end: var(--space-8);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  color: var(--color-text-secondary);
+}
+
+/* `px-6 py-3 bg-accent/20 text-text-primary rounded-full hover:bg-accent/30` */
+.error__button {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+}

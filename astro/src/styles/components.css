@@ -1,0 +1,136 @@
+/*
+ * Header/footer interface components: navigation, language switcher and the
+ * contacts popover.
+ */
+
+/* `Navigation.vue`: `px-4 py-1.5 rounded-full`, active item gets a
+   `bg-accent/20 rounded-full` background */
+.navigation ul {
+  display: flex;
+  align-items: center;
+}
+
+.navigation a {
+  position: relative;
+  display: block;
+  padding: var(--space-1-5) var(--space-4);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+
+  &[aria-current="page"] {
+    color: var(--color-text-primary);
+
+    /* the moving pill of the active link */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-full);
+      background-color: color-mix(
+        in srgb,
+        var(--color-accent) 20%,
+        transparent
+      );
+      pointer-events: none;
+    }
+  }
+}
+
+/* `LanguageSwither.vue` used a single `px-3 py-1.5 rounded-full bg-secondary`
+   button; the Astro version lists both locales inside the same pill */
+.language-switcher ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-inline: var(--space-1-5);
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+}
+
+.language-switcher a {
+  display: block;
+  padding: var(--space-1-5) var(--space-3);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+
+  &[aria-current="page"] {
+    color: var(--color-text-primary);
+    background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  }
+}
+
+/*
+ * `Contacts.vue`: the summary plays the role of the secondary "Contact"
+ * button, the panel is `absolute bottom-full mb-2 right-0 w-64 bg-secondary
+ * rounded-lg shadow-lg p-4 border border-accent/10`.
+ */
+.contacts {
+  position: relative;
+}
+
+.contacts > summary {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-hairline);
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::marker {
+    content: "";
+  }
+}
+
+.contacts__panel {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-end: 0;
+  z-index: 40;
+  width: var(--size-menu-panel);
+  margin-block-end: var(--space-2);
+  padding: var(--space-4);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-secondary);
+  box-shadow: var(--shadow-lg);
+
+  & > * + * {
+    margin-block-start: var(--space-4);
+  }
+
+  p {
+    margin-block-end: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  a {
+    color: var(--color-text-primary);
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  /* `grid grid-cols-2 gap-2` */
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+}

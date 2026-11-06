@@ -1,0 +1,107 @@
+/*
+ * Page blocks: project grid/card, work items and the error page.
+ */
+
+/* `Project/List.vue`: grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* `Project/Card.vue`: `relative bg-secondary rounded-lg overflow-hidden
+   shadow-md hover:shadow-xl cursor-pointer` */
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-secondary);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: var(--shadow-xl);
+  }
+}
+
+/* image block: `relative h-48 overflow-hidden` + `object-cover` image */
+.project-card__media {
+  position: relative;
+  display: block;
+  height: var(--size-card-media);
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* `bg-gradient-to-t from-primary/80 to-primary/10 group-hover:opacity-70` */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-primary) 80%, transparent),
+      color-mix(in srgb, var(--color-primary) 10%, transparent)
+    );
+  }
+}
+
+.project-card:hover .project-card__media::after {
+  opacity: 0.7;
+}
+
+/* `p-4` body */
+.project-card__body {
+  padding: var(--space-4);
+}
+
+/* `font-neue text-lg font-bold text-text-primary mb-1 block`
+   (scoped so the `.page__content h2` prose rule does not take over) */
+.project-card .project-card__title {
+  display: block;
+  margin-block-end: var(--space-1);
+  font-family: var(--font-neue);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* `text-text-secondary text-base` */
+.project-card .project-card__description {
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  color: var(--color-text-secondary);
+}
+
+/* `text-base bg-secondary rounded-full px-3 py-0.5 font-bold font-neue` */
+.project-card .project-card__year {
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-end: var(--space-4);
+  padding-block: 0.125rem;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+  font-family: var(--font-neue);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}

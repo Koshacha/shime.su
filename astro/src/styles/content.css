@@ -1,0 +1,164 @@
+/*
+ * Prose typography.
+ *
+ * Ported from the `.content` block of `old/app/assets/css/tailwind.css`, which
+ * was applied to the content wrapper of every layout except the home page.
+ */
+
+/* `.content` wrapper: space-y-16 between its direct children */
+.page__content {
+  --content-decoration: var(--color-accent-soft);
+
+  > * + * {
+    margin-block-start: var(--space-16);
+  }
+}
+
+/* `h1 { @apply font-neue text-4xl font-bold mb-12 text-text-primary }` */
+.page__content h1 {
+  margin-block-end: var(--space-12);
+  font-family: var(--font-neue);
+  font-size: var(--text-4xl);
+  line-height: var(--leading-4xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* `h2 { @apply font-neue text-xl font-bold mb-6 text-text-primary }` */
+.page__content h2 {
+  margin-block-end: var(--space-6);
+  font-family: var(--font-neue);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* `p { @apply text-text-secondary text-lg leading-relaxed }` */
+.page__content p {
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+/* `li { @apply text-text-secondary }` */
+.page__content li {
+  color: var(--color-text-secondary);
+}
+
+/* `ul li { @apply before:content-['–'] before:mr-2 }` */
+.page__content ul li::before {
+  content: "–";
+  margin-inline-end: var(--space-2);
+}
+
+/* the project grid is a <ul>, keep its cards free of the dash marker */
+.page__content .projects-grid > li::before {
+  content: none;
+}
+
+/* `pre code { @apply block border p-2 max-w-full overflow-x-scroll
+   border-secondary bg-primary rounded-sm }` */
+.page__content pre code {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--space-2);
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+}
+
+/* `:not(:is(pre)) > code { @apply border px-2 border-secondary bg-primary
+   rounded-sm text-accent text-base whitespace-nowrap }` */
+.page__content :not(:is(pre)) > code {
+  padding-inline: var(--space-2);
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-accent);
+  font-size: var(--text-base);
+  white-space: nowrap;
+}
+
+/* `p a, li a { @apply text-accent font-medium underline underline-offset-4
+   hover:decoration-2 hover:decoration-[var(--main-color)] }` */
+.page__content :is(p, li) a {
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--content-decoration);
+  }
+}
+
+/* `table { @apply w-full border-collapse text-left }` */
+.page__content table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+/* `thead { @apply bg-secondary }` */
+.page__content thead {
+  background-color: var(--color-secondary);
+}
+
+/* `tbody tr:nth-of-type(even) { @apply bg-secondary/50 }` */
+.page__content tbody tr:nth-of-type(even) {
+  background-color: color-mix(in srgb, var(--color-secondary) 50%, transparent);
+}
+
+/* `th { @apply p-4 font-semibold border border-secondary }` */
+.page__content th {
+  padding: var(--space-4);
+  border: 1px solid var(--color-secondary);
+  font-weight: 600;
+}
+
+/* `td { @apply p-4 border border-secondary }` */
+.page__content td {
+  padding: var(--space-4);
+  border: 1px solid var(--color-secondary);
+}
+
+/*
+ * Markdown body of a case page. In the source project the rendered markdown
+ * sat inside a wrapper div targeted by `.content > div { @apply space-y-6 }`.
+ */
+.markdown-body > * + * {
+  margin-block-start: var(--space-6);
+}
+
+/* Gallery images: `w-full h-full object-cover rounded-md` in the source */
+.markdown-body figure {
+  margin: 0;
+}
+
+.markdown-body figure a {
+  display: block;
+}
+
+.markdown-body figure img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+/* `WorkPage.vue`: `space-y-16` around the work items, first item keeps the
+   `mb-12` rhythm of the heading */
+.work-list > * + * {
+  margin-block-start: var(--space-16);
+}
+
+.work-list > h1 + .work-item {
+  margin-block-start: var(--space-12);
+}
+
+/* `AboutPage`: `space-y-16` between the section blocks */
+.about-sections > * + * {
+  margin-block-start: var(--space-16);
+}

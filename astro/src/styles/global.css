@@ -1,0 +1,13 @@
+/*
+ * Single entry point for all styles. Imported once from `BaseLayout.astro`.
+ *
+ * Order matters: tokens → reset → base → layout → components.
+ */
+@import "./tokens.css";
+@import "./reset.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./content.css";
+@import "./components.css";
+@import "./projects.css";
+@import "./blocks.css";
