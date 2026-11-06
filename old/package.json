@@ -1,0 +1,39 @@
+{
+  "name": "nuxt-content-starter",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview"
+  },
+  "dependencies": {
+    "@fancyapps/ui": "^6.0.30",
+    "@nuxt/content": "^3.7.0",
+    "@nuxt/fonts": "0.11.4",
+    "@nuxt/image": "1.11.0",
+    "@nuxtjs/robots": "5.5.1",
+    "@nuxtjs/sitemap": "7.4.3",
+    "@vueuse/core": "^13.9.0",
+    "motion-v": "^1.7.1",
+    "nuxt": "^4.1.2",
+    "ogl": "^1.0.11",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "@iconify-json/devicon": "^1.2.43",
+    "@iconify-json/lucide": "^1.2.67",
+    "@nuxt/icon": "^2.0.0",
+    "@nuxtjs/i18n": "^10.1.0",
+    "@nuxtjs/tailwindcss": "^6.14.0",
+    "@vueuse/nuxt": "^13.9.0",
+    "better-sqlite3": "^12.2.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "vite": "npm:rolldown-vite@latest"
+    }
+  }
+}
