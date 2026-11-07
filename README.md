@@ -17,7 +17,7 @@ translated to plain, modern CSS in `src/styles/` (imported once from
 | `base.css` | `body` typography, `.container`, `.button` primitives |
 | `layout.css` | Page shell (`main` / `default` / `content` / `error`), header, footer |
 | `content.css` | Prose rules of the old `.content` block, markdown body, page block spacing |
-| `components.css` | Navigation, language switcher, footer contacts popover |
+| `components.css` | Navigation, mobile menu, language switcher, footer contacts popover |
 | `projects.css` | Project grid and card |
 | `blocks.css` | Work items, 404 page |
 
@@ -67,6 +67,7 @@ astro/
     ├── components/
     │   ├── ContactsBlock.astro
     │   ├── LanguageSwitcher.astro
+    │   ├── MobileMenu.astro
     │   ├── Navigation.astro
     │   ├── ProjectCard.astro
     │   ├── TheFooter.astro
@@ -77,6 +78,7 @@ astro/
     │   └── cases/{ru,en}/*.md # case pages, text preserved from Nuxt content
     ├── content.config.js     # Astro content collections (globs, no schema)
     ├── data/
+    │   ├── navigation.js     # navigation entries and the active-route helper
     │   ├── pages.js          # per-locale page copy and SEO meta
     │   ├── site.js           # contacts, update date, verification meta
     │   └── work.js           # experience entries
@@ -151,15 +153,20 @@ component.
 ## Not migrated (out of scope for this stage)
 
 All client-side behaviour and motion: header scroll state (`isScrolled`
-background), mobile menu and its trigger, logo tooltip, contacts hover timer
-(the panel now opens through the native `<details>` element), hover tooltips,
-scroll-to-top visibility (the link is always rendered and hidden below `md`,
-as in the source), the PrismaticBackground canvas on the home page, the
-Fancybox lightbox and 2-column gallery masonry, tag filtering (`?tag=`),
-`scroll-behavior: smooth`, transitions/hover animations (`TheButton` scale,
-`motion-v` layout/link animations), and icon rendering on project cards
-(Devicon set). Analytics (Umami), sitemap, robots, image optimisation and
-browser language detection/cookie redirects are also still missing.
+background), logo tooltip, hover tooltips, the PrismaticBackground canvas on
+the home page, the Fancybox lightbox and 2-column gallery masonry, tag
+filtering (`?tag=`), `scroll-behavior: smooth`, transitions/hover animations
+(`TheButton` scale, `motion-v` layout/link animations), and icon rendering on
+project cards (Devicon set). Analytics (Umami), sitemap, robots, image
+optimisation and browser language detection/cookie redirects are also still
+missing.
+
+Some of the old interactive bits were rebuilt without JavaScript instead: the
+language switcher, the footer contacts panel (both native popovers, so Esc and
+light-dismiss come for free), the mobile menu (a full-screen popover opened by
+the header burger), and the visibility of the scroll-to-top link (a CSS
+scroll-driven animation that also keeps it hidden on pages that do not
+scroll).
 
 Fonts: the source loaded "Neue Montreal" / "Inter" through `@nuxt/fonts`; no
 font files existed in the repository, so the CSS keeps the same font stacks and
