@@ -1,0 +1,42 @@
+/*
+ * Self-hosted webfonts.
+ *
+ * The only family the design uses is PP Neue Montreal (Pangram Pangram).
+ * The woff2 files in `public/fonts/` were converted from the OTFs that the old
+ * Nuxt project shipped (`old/public/fonts/*.otf` before that directory was
+ * removed — see `git show a7f995f^:old/public/fonts/`), repacked without
+ * subsetting: the same outlines and the same cmap, so Latin, Cyrillic and
+ * punctuation stay intact for ~55 KB per weight instead of ~120 KB OTF.
+ * They are served from this origin, so there is no request to Google Fonts or
+ * any other third party.
+ *
+ * The family ships only three weights, while the stylesheets ask for
+ * 400/500/600/700 (see `content.css`, `blocks.css`, `projects.css`,
+ * `layout.css`, `components.css`, `Gallery.astro`). The ranges below map each
+ * request onto an existing face — Medium for 400–500 and Bold for 600–700 — so
+ * the browser never has to synthesise a faux bold.
+ *   Thin 100 · Medium 400 500 · Bold 600 700
+ */
+@font-face {
+  font-family: "PP Neue Montreal";
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url("/fonts/neue-montreal-thin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "PP Neue Montreal";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/fonts/neue-montreal-medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "PP Neue Montreal";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/neue-montreal-bold.woff2") format("woff2");
+}

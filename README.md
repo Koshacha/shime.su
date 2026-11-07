@@ -13,6 +13,7 @@ translated to plain, modern CSS in `src/styles/` (imported once from
 | File | Contents |
 | --- | --- |
 | `tokens.css` | CSS custom properties: colours, fonts, type scale, spacing, radii, shadows |
+| `fonts.css` | Self-hosted `@font-face` rules for PP Neue Montreal (`public/fonts/`) |
 | `reset.css` | The parts of Tailwind's preflight that affect layout |
 | `base.css` | `body` typography, `.container`, `.button` primitives |
 | `layout.css` | Page shell (`main` / `default` / `content` / `error`), header, footer |
@@ -62,6 +63,7 @@ astro/
 ├── package.json              # astro + @astrojs/mdx
 ├── public/
 │   ├── docs/                 # CV PDFs referenced from the dictionaries
+│   ├── fonts/                # self-hosted PP Neue Montreal (woff2)
 │   └── image/                # images used by pages and case galleries
 └── src/
     ├── components/
@@ -91,6 +93,7 @@ astro/
     │   └── BaseLayout.astro
     ├── styles/               # plain CSS (was Tailwind in the Nuxt project)
     │   ├── global.css        # imports the files below
+    │   ├── fonts.css         # @font-face for the self-hosted PP Neue Montreal
     │   ├── tokens.css
     │   ├── reset.css
     │   ├── base.css
@@ -197,6 +200,10 @@ lightbox with an anchor-driven scroll-snap slider), and the visibility of the
 scroll-to-top link (a CSS scroll-driven animation that also keeps it hidden on
 pages that do not scroll).
 
-Fonts: the source loaded "Neue Montreal" / "Inter" through `@nuxt/fonts`; no
-font files existed in the repository, so the CSS keeps the same font stacks and
-falls back to `system-ui`.
+Fonts: PP Neue Montreal is self-hosted. The source loaded it (and "Inter")
+through `@nuxt/fonts` without any files in the repository; the port serves the
+original OTFs of the old project (Thin 100, Medium 500, Bold 700, full Latin +
+Cyrillic), repacked to woff2 in `public/fonts/` and declared in
+`src/styles/fonts.css`, so no request ever leaves for Google Fonts. `Inter` is
+kept in the `--font-sans` stack only as an optional fallback — nothing on the
+site renders with it, because `body` uses `--font-neue`.

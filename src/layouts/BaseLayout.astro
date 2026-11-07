@@ -31,6 +31,15 @@ const currentPath = normalizePath(path ?? decodePath(Astro.url.pathname));
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <meta name="yandex-verification" content={site.yandexVerification} />
+    <!-- The body copy uses the Medium face of PP Neue Montreal, so it is the
+         one worth preloading (see `src/styles/fonts.css`). -->
+    <link
+      rel="preload"
+      href="/fonts/neue-montreal-medium.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
   <body id="top">
     <TheHeader lang={lang} path={currentPath} />

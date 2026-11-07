@@ -19,9 +19,11 @@
   --color-text-secondary: #a0a0a0;
   --color-neutral-900: #171717; /* neutral-900, used by the mobile menu */
 
-  /* Font families */
+  /* Font families
+     `--font-neue` is the self-hosted PP Neue Montreal declared in `fonts.css`
+     (`public/fonts/*.woff2`); the remaining entries are fallbacks only. */
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-neue: "Neue Montreal", system-ui, sans-serif;
+  --font-neue: "PP Neue Montreal", "Neue Montreal", system-ui, sans-serif;
 
   /* Font sizes */
   --text-sm: 0.875rem;
