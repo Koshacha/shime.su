@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import { slugify } from "../../../shared/utils";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getLocale, localeParam, locales } from "../../../i18n/index.js";
 
@@ -16,7 +17,7 @@ export async function getStaticPaths() {
 
   return perLocale.flatMap(({ lang, entries }) =>
     entries.map((entry) => ({
-      params: { lang: localeParam(lang), slug: entry.id },
+      params: { lang: localeParam(lang), slug: slugify(entry.id) },
       props: { entry },
     }))
   );

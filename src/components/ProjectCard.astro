@@ -1,32 +1,20 @@
 ---
 import { casePath, href } from "../i18n/index.js";
+import { slugify } from "../shared/utils";
 
 const { project, lang } = Astro.props;
-const url = href(casePath(project.id, lang));
+const url = href(casePath(slugify(project.id), lang));
 ---
 
 <article class="project-card">
-  {
-    project.image && (
-      <a class="project-card__media" href={url}>
-        <img
-          src={project.image}
-          alt={project.title}
-          width="410"
-          height="192"
-          loading="lazy"
-        />
-      </a>
-    )
-  }
+  {project.year && <p class="project-card__year">{project.year}</p>}
 
   <div class="project-card__body">
     <h2 class="project-card__title">
-      <a href={url}>{project.title}</a>
+      <a class="project-card__link" href={url}>{project.title}</a>
     </h2>
 
     <p class="project-card__description">{project.description}</p>
   </div>
-
-  {project.year && <p class="project-card__year">{project.year}</p>}
 </article>
+
