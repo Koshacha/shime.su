@@ -12,10 +12,11 @@ icons:
   - devicon:nestjs
   - devicon:typescript
   - devicon:googlecloud
-layout: project
 link: https://discord.com/oauth2/authorize?client_id=1121418492097343589&permissions=275012176976&scope=bot
 image: /image/purple-thing.jpg
 ---
+
+import Gallery from "../../../components/Gallery.astro";
 
 # Бот для Discord
 
@@ -47,23 +48,15 @@ image: /image/purple-thing.jpg
 
 В процессе работы я познакомился с Nest.js и Discord.js поближе, получил опыт разработки ботов. Я настроил Github Actions так, чтобы образ на Docker Hub обновлялся после изменений в основной ветке репозитория.
 
-## Скриншоты
-
-<figure>
-  <a href="/image/cases/paimon/rating.gif"><img src="/image/cases/paimon/rating.gif" alt="Рейтинг участников сервера" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/paimon/image-2.jpg"><img src="/image/cases/paimon/image-2.jpg" alt="Скиллчек" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/paimon/image-3.jpg"><img src="/image/cases/paimon/image-3.jpg" alt="Вывод рейтинга, в случае малого количества сообщений" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/paimon/image-1.jpg"><img src="/image/cases/paimon/image-1.jpg" alt="Меню команд бота" loading="lazy" /></a>
-</figure>
+<Gallery
+  id="gallery-discord-bot"
+  images={[
+    { large: "/image/cases/paimon/rating.gif", thumb: "/image/cases/paimon/rating.gif", alt: "Рейтинг участников сервера" },
+    { large: "/image/cases/paimon/image-2.jpg", thumb: "/image/cases/paimon/image-2.jpg", alt: "Скиллчек" },
+    { large: "/image/cases/paimon/image-3.jpg", thumb: "/image/cases/paimon/image-3.jpg", alt: "Вывод рейтинга, в случае малого количества сообщений" },
+    { large: "/image/cases/paimon/image-1.jpg", thumb: "/image/cases/paimon/image-1.jpg", alt: "Меню команд бота" },
+  ]}
+/>
 
 ## Запуск бота с помощью docker compose
 

@@ -9,13 +9,14 @@ tags:
 year: 2020
 sort: 1
 published: true
-layout: project
 link: https://stroymarket23.ru/
 image: /image/angele.jpg
 icons:
   - devicon:bootstrap
   - devicon:php
 ---
+
+import Gallery from "../../../components/Gallery.astro";
 
 # Сайт магазина строительных материалов
 
@@ -32,24 +33,14 @@ icons:
 - Gulp
 - CMS 1С-Битрикс
 
-## Скриншоты
+<Gallery
+  id="gallery-building-materials-website"
+  images={[
+    { large: "/image/cases/stroymarket/stroymarket-2.jpg", thumb: "/image/cases/stroymarket/stroymarket-2.jpg", alt: "Хедер на главной" },
+    { large: "/image/cases/stroymarket/stroymarket-1.jpg", thumb: "/image/cases/stroymarket/stroymarket-1.jpg", alt: "Страница новостей, мобильная" },
+    { large: "/image/cases/stroymarket/stroymarket-3.jpg", thumb: "/image/cases/stroymarket/stroymarket-3.jpg", alt: "Категории в каталоге" },
+    { large: "/image/cases/stroymarket/stroymarket-4.jpg", thumb: "/image/cases/stroymarket/stroymarket-4.jpg", alt: "Категории в каталоге (моб.)" },
+    { large: "/image/cases/stroymarket/stroymarket-5.jpg", thumb: "/image/cases/stroymarket/stroymarket-5.jpg", alt: "Каталог" },
+  ]}
+/>
 
-<figure>
-  <a href="/image/cases/stroymarket/stroymarket-2.jpg"><img src="/image/cases/stroymarket/stroymarket-2.jpg" alt="Хедер на главной" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/stroymarket/stroymarket-1.jpg"><img src="/image/cases/stroymarket/stroymarket-1.jpg" alt="Страница новостей, мобильная" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/stroymarket/stroymarket-3.jpg"><img src="/image/cases/stroymarket/stroymarket-3.jpg" alt="Категории в каталоге" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/stroymarket/stroymarket-4.jpg"><img src="/image/cases/stroymarket/stroymarket-4.jpg" alt="Категории в каталоге (моб.)" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/stroymarket/stroymarket-5.jpg"><img src="/image/cases/stroymarket/stroymarket-5.jpg" alt="Каталог" loading="lazy" /></a>
-</figure>

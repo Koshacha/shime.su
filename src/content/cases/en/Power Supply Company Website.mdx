@@ -6,7 +6,6 @@ seoDescription: A corporate website for an energy supply company, created with
   Bootstrap and CMS 1C-Bitrix in Ilya's Mazunin Portfolio.
 year: 2020
 sort: 1
-layout: project
 published: true
 tags:
   - CMS
@@ -16,6 +15,8 @@ icons:
   - devicon:bootstrap
   - devicon:php
 ---
+
+import Gallery from "../../../components/Gallery.astro";
 
 # Energy Supply Company Website
 
@@ -32,8 +33,10 @@ icons:
 - Gulp
 - 1C-Bitrix CMS
 
-## Screenshots
+<Gallery
+  id="gallery-power-supply-company-website"
+  images={[
+    { large: "/image/cases/novit/noviten-1.jpg", thumb: "/image/cases/novit/noviten-1.jpg", alt: "Main page" },
+  ]}
+/>
 
-<figure>
-  <a href="/image/cases/novit/noviten-1.jpg"><img src="/image/cases/novit/noviten-1.jpg" alt="Main page" loading="lazy" /></a>
-</figure>

@@ -1,5 +1,7 @@
 import { defineConfig } from "astro/config";
 
+import mdx from "@astrojs/mdx";
+
 // URL scheme is preserved from the source Nuxt project:
 //   strategy "prefix_except_default", defaultLocale "ru"
 //   RU: /, /cases, /cases/<case>, /experience, /me, /posts
@@ -12,4 +14,6 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+
+  integrations: [mdx()],
 });

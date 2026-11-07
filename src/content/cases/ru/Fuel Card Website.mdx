@@ -10,7 +10,6 @@ sort: 1
 published: true
 tags:
   - CMS
-layout: project
 link: https://tver-karta.ru/
 image: /image/maria.jpg
 icons:
@@ -19,18 +18,19 @@ icons:
   - devicon:php
 ---
 
+import Gallery from "../../../components/Gallery.astro";
+
 # Сайт провайдера топливных карт
 
 ## Ссылки
 
 - Созданный мной шаблон Gulp.js, который я использовал для разработки: [github.com/koshacha/gulp-boilerplate](https://github.com/koshacha/gulp-boilerplate)
 
-## Скриншоты
+<Gallery
+  id="gallery-fuel-card-website"
+  images={[
+    { large: "/image/cases/cards/card-1.jpg", thumb: "/image/cases/cards/card-1.jpg", alt: "Главная" },
+    { large: "/image/cases/cards/card-2.jpg", thumb: "/image/cases/cards/card-2.jpg", alt: "Каталог топливных карт" },
+  ]}
+/>
 
-<figure>
-  <a href="/image/cases/cards/card-1.jpg"><img src="/image/cases/cards/card-1.jpg" alt="Главная" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/cards/card-2.jpg"><img src="/image/cases/cards/card-2.jpg" alt="Каталог топливных карт" loading="lazy" /></a>
-</figure>

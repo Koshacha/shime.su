@@ -9,7 +9,6 @@ sort: 1
 published: true
 tags:
   - CMS
-layout: project
 link: https://tver-karta.ru/
 image: /image/maria.jpg
 icons:
@@ -18,18 +17,19 @@ icons:
   - devicon:php
 ---
 
+import Gallery from "../../../components/Gallery.astro";
+
 # Fuel Card Website
 
 ## Links
 
 - The Gulp.js boilerplate I created, which I used for development: [github.com/koshacha/gulp-boilerplate](https://github.com/koshacha/gulp-boilerplate)
 
-## Screenshots
+<Gallery
+  id="gallery-fuel-card-website"
+  images={[
+    { large: "/image/cases/cards/card-1.jpg", thumb: "/image/cases/cards/card-1.jpg", alt: "Main page" },
+    { large: "/image/cases/cards/card-2.jpg", thumb: "/image/cases/cards/card-2.jpg", alt: "Cards catalog" },
+  ]}
+/>
 
-<figure>
-  <a href="/image/cases/cards/card-1.jpg"><img src="/image/cases/cards/card-1.jpg" alt="Main page" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/cards/card-2.jpg"><img src="/image/cases/cards/card-2.jpg" alt="Cards catalog" loading="lazy" /></a>
-</figure>

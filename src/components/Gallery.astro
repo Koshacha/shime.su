@@ -1,0 +1,374 @@
+---
+/*
+ * Image gallery: a CSS grid of thumbnails that opens a full-screen lightbox.
+ *
+ * Built on the native Popover API, exactly like the header popovers
+ * (`LanguageSwitcher.astro`, `ContactsBlock.astro`, `MobileMenu.astro`):
+ * the browser handles opening, Esc, light-dismiss and focus management.
+ * The slider itself is a scroll-snap container; the "prev" / "next" buttons
+ * are plain in-page anchors (`#<id>-slide-<n>`), so no client-side JavaScript
+ * is needed at all.
+ *
+ * Usage from a `.mdx` case page:
+ *
+ *   import Gallery from "../../../components/Gallery.astro";
+ *
+ *   <Gallery
+ *     id="stroymarket"
+ *     images={[
+ *       { large: "/image/cases/stroymarket/stroymarket-2.jpg", alt: "Хедер" },
+ *     ]}
+ *   />
+ *
+ * `thumb` is optional: without it the full-size image doubles as the preview.
+ */
+interface ImageItem {
+  large: string;
+  thumb?: string;
+  alt?: string;
+}
+
+interface Props {
+  images: ImageItem[];
+  /** Unique gallery id — required when several galleries share a page. */
+  id: string;
+}
+
+const { images, id } = Astro.props;
+
+// Strings follow the page locale; the collection render runs inside the page,
+// so `Astro.currentLocale` is already resolved (ru/en).
+const locale = Astro.currentLocale ?? "ru";
+const labels =
+  locale === "en"
+    ? {
+        close: "Close",
+        prev: "Previous image",
+        next: "Next image",
+        open: "Open image",
+      }
+    : {
+        close: "Закрыть",
+        prev: "Предыдущее изображение",
+        next: "Следующее изображение",
+        open: "Открыть изображение",
+      };
+
+const popoverId = `${id}-popover`;
+const slideId = (index: number) => `${id}-slide-${index}`;
+---
+
+<div class="gallery">
+  <div class="gallery__grid">
+    {
+      images.map((img, index) => (
+        <button
+          type="button"
+          class="gallery__thumb"
+          popovertarget={popoverId}
+          data-index={index}
+          aria-label={img.alt ? `${labels.open}: ${img.alt}` : labels.open}
+        >
+          <img
+            src={img.thumb ?? img.large}
+            alt={img.alt ?? ""}
+            loading="lazy"
+            decoding="async"
+          />
+        </button>
+      ))
+    }
+  </div>
+
+  <div id={popoverId} popover class="gallery__popover">
+    <button
+      type="button"
+      popovertarget={popoverId}
+      popovertargetaction="hide"
+      class="gallery__close"
+      aria-label={labels.close}
+    >
+      &times;
+    </button>
+
+    <div class="gallery__track">
+      {
+        images.map((img, index) => (
+          <div class="gallery__slide" id={slideId(index)}>
+            <img
+              src={img.large}
+              alt={img.alt ?? ""}
+              loading="lazy"
+              decoding="async"
+            />
+
+            <div class="gallery__nav">
+              {index > 0 && (
+                <a
+                  class="gallery__nav-btn gallery__nav-btn--prev"
+                  href={`#${slideId(index - 1)}`}
+                  aria-label={labels.prev}
+                >
+                  &lsaquo;
+                </a>
+              )}
+              {index < images.length - 1 && (
+                <a
+                  class="gallery__nav-btn gallery__nav-btn--next"
+                  href={`#${slideId(index + 1)}`}
+                  aria-label={labels.next}
+                >
+                  &rsaquo;
+                </a>
+              )}
+            </div>
+
+            {images.length > 1 && (
+              <span class="gallery__counter" aria-hidden="true">
+                {index + 1} / {images.length}
+              </span>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Thumbnail grid — same rhythm as `.projects-grid`, sized to the prose
+     column (`--size-content`), so a case page gets 2–3 previews per row. */
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--space-3);
+  }
+
+  .gallery__thumb {
+    display: block;
+    padding: 0;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--color-secondary);
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .gallery__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.2s ease;
+  }
+
+  .gallery__thumb:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    transform: scale(1.02);
+  }
+
+  .gallery__thumb:hover img {
+    opacity: 0.85;
+  }
+
+  .gallery__thumb:focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /*
+   * The popover is rendered in the top layer, so it covers the header and
+   * nothing on the page can clip it. A popover defaults to
+   * `position: fixed; inset: 0; margin: auto` with a small max-size — the
+   * declarations below stretch it over the whole viewport.
+   */
+  .gallery__popover {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: color-mix(in srgb, var(--color-primary) 96%, transparent);
+    color: var(--color-text-primary);
+    overflow: hidden;
+
+    opacity: 0;
+    transition:
+      opacity 0.2s ease-out,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
+
+    &:popover-open {
+      opacity: 1;
+    }
+  }
+
+  /* the first frame the popover is painted in, before it fades in */
+  @starting-style {
+    .gallery__popover:popover-open {
+      opacity: 0;
+    }
+  }
+
+  .gallery__popover::backdrop {
+    background-color: color-mix(
+      in srgb,
+      var(--color-neutral-900) 70%,
+      transparent
+    );
+    backdrop-filter: blur(8px);
+  }
+
+  /* the open lightbox must not scroll the page behind it */
+  :global(body:has(.gallery__popover:popover-open)) {
+    overflow: hidden;
+  }
+
+  /* Horizontal scroll-snap slider: one slide per viewport width. */
+  .gallery__track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .gallery__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery__slide {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .gallery__slide img {
+    display: block;
+    max-width: 90%;
+    max-height: 85dvh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    user-select: none;
+  }
+
+  .gallery__close {
+    position: fixed;
+    inset-block-start: var(--space-4);
+    inset-inline-end: var(--space-4);
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-12);
+    height: var(--space-12);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-hairline);
+    background-color: color-mix(
+      in srgb,
+      var(--color-secondary) 80%,
+      transparent
+    );
+    color: var(--color-text-primary);
+    font-size: var(--text-2xl);
+    line-height: 1;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-text-primary);
+      color: var(--color-primary);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  /* the navigation layer passes clicks through to the image */
+  .gallery__nav {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0;
+    pointer-events: none;
+  }
+
+  .gallery__nav-btn {
+    pointer-events: auto;
+    position: absolute;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-12);
+    height: var(--space-12);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-hairline);
+    background-color: color-mix(
+      in srgb,
+      var(--color-secondary) 70%,
+      transparent
+    );
+    color: var(--color-text-primary);
+    font-size: var(--text-2xl);
+    line-height: 1;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-text-primary);
+      color: var(--color-primary);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .gallery__nav-btn--prev {
+    inset-inline-start: var(--space-4);
+  }
+
+  .gallery__nav-btn--next {
+    inset-inline-end: var(--space-4);
+  }
+
+  .gallery__counter {
+    position: absolute;
+    inset-block-end: var(--space-6);
+    inset-inline: 0;
+    text-align: center;
+    font-family: var(--font-neue);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-secondary);
+    pointer-events: none;
+  }
+</style>
+

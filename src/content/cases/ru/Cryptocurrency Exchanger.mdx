@@ -10,7 +10,6 @@ published: true
 seoDescription: Проект криптовалютного обменника с использованием React.js,
   React Router, TypeScript, Socket.IO и Docker для эффективных обменных
   операций.
-layout: project
 link: https://deswop.com
 image: /image/money.jpg
 icons:
@@ -19,6 +18,8 @@ icons:
   - devicon:typescript
   - devicon:tailwindcss
 ---
+
+import Gallery from "../../../components/Gallery.astro";
 
 # Обменник криптовалюты
 
@@ -72,16 +73,12 @@ export interface ClientSocket extends Socket<ServerToClientEvents> {
 }
 ```
 
-## Скриншоты
+<Gallery
+  id="gallery-cryptocurrency-exchanger"
+  images={[
+    { large: "/image/cases/dswp/image-1.jpg", thumb: "/image/cases/dswp/image-1.jpg", alt: "Компонент для обмена валюты" },
+    { large: "/image/cases/dswp/image-3.jpg", thumb: "/image/cases/dswp/image-3.jpg", alt: "Страница оплаты" },
+    { large: "/image/cases/dswp/image-2.jpg", thumb: "/image/cases/dswp/image-2.jpg", alt: "Раздел преимуществ" },
+  ]}
+/>
 
-<figure>
-  <a href="/image/cases/dswp/image-1.jpg"><img src="/image/cases/dswp/image-1.jpg" alt="Компонент для обмена валюты" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/dswp/image-3.jpg"><img src="/image/cases/dswp/image-3.jpg" alt="Страница оплаты" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/dswp/image-2.jpg"><img src="/image/cases/dswp/image-2.jpg" alt="Раздел преимуществ" loading="lazy" /></a>
-</figure>

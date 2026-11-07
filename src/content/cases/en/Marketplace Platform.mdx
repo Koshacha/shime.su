@@ -7,7 +7,6 @@ year: 2023
 sort: 5
 tags:
   - React.js
-layout: project
 published: true
 link: https://anvost.com
 image: /image/logan-voss.jpg
@@ -18,6 +17,8 @@ icons:
   - devicon:socketio
   - devicon:tailwindcss
 ---
+
+import Gallery from "../../../components/Gallery.astro";
 
 # Marketplace
 
@@ -38,31 +39,18 @@ SEO-optimization, availability of every page of the site in search engine result
 During the course of the project, I became familiar with a number of essential technologies and libraries such as:
 
 - Incremental Static Regeneration (ISR) in Next.js
-- Socket for implementing chat (<https://www.npmjs.com/package/react-use-websocket>)
+- Socket for implementing chat ([https://www.npmjs.com/package/react-use-websocket](https://www.npmjs.com/package/react-use-websocket))
 - Google Firebase Auth - users can use social networks for registration and or authorization on the site
 
-## Screenshots
+<Gallery
+  id="gallery-marketplace-platform"
+  images={[
+    { large: "/image/cases/nvst/image-2.jpg", thumb: "/image/cases/nvst/image-2.jpg", alt: "Landing page" },
+    { large: "/image/cases/nvst/image-5.jpg", thumb: "/image/cases/nvst/image-5.jpg", alt: "Shops list" },
+    { large: "/image/cases/nvst/image-1.jpg", thumb: "/image/cases/nvst/image-1.jpg", alt: "Settings page" },
+    { large: "/image/cases/nvst/image-4.jpg", thumb: "/image/cases/nvst/image-4.jpg", alt: "Shop's detail page" },
+    { large: "/image/cases/nvst/image-3.jpg", thumb: "/image/cases/nvst/image-3.jpg", alt: "Advantages section on landing page" },
+    { large: "/image/cases/nvst/image-6.jpg", thumb: "/image/cases/nvst/image-6.jpg", alt: "Paid promotion page" },
+  ]}
+/>
 
-<figure>
-  <a href="/image/cases/nvst/image-2.jpg"><img src="/image/cases/nvst/image-2.jpg" alt="Landing page" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/nvst/image-5.jpg"><img src="/image/cases/nvst/image-5.jpg" alt="Shops list" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/nvst/image-1.jpg"><img src="/image/cases/nvst/image-1.jpg" alt="Settings page" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/nvst/image-4.jpg"><img src="/image/cases/nvst/image-4.jpg" alt="Shop's detail page" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/nvst/image-3.jpg"><img src="/image/cases/nvst/image-3.jpg" alt="Advantages section on landing page" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/nvst/image-6.jpg"><img src="/image/cases/nvst/image-6.jpg" alt="Paid promotion page" loading="lazy" /></a>
-</figure>

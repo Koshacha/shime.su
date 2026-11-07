@@ -10,7 +10,6 @@ published: true
 tags:
   - React.js
   - Backend
-layout: project
 link: https://jobsandneeds.com
 image: /image/pagan.jpg
 icons:
@@ -19,6 +18,8 @@ icons:
   - devicon:php
   - devicon:tailwindcss
 ---
+
+import Gallery from "../../../components/Gallery.astro";
 
 # Сайт для поиска работы
 
@@ -42,24 +43,14 @@ icons:
 
 Частью моей работы также было улучшение репутации наших доменов для почтовых служб, снижение риска попадания в папку спама и повышение вероятности того, что пользователи действительно будут открывать письма.
 
-## Скриншоты
+<Gallery
+  id="gallery-jobs-search-board"
+  images={[
+    { large: "/image/cases/jobs/image-4.jpg", thumb: "/image/cases/jobs/image-4.jpg", alt: "Страница поиска вакансий" },
+    { large: "/image/cases/jobs/image-1.jpg", thumb: "/image/cases/jobs/image-1.jpg", alt: "Страница \"О нас\"" },
+    { large: "/image/cases/jobs/image-3.jpg", thumb: "/image/cases/jobs/image-3.jpg", alt: "Главная страница" },
+    { large: "/image/cases/jobs/image-2.jpg", thumb: "/image/cases/jobs/image-2.jpg", alt: "Ввод запроса на главной странице" },
+    { large: "/image/cases/jobs/image-5.jpg", thumb: "/image/cases/jobs/image-5.jpg", alt: "Мобильная" },
+  ]}
+/>
 
-<figure>
-  <a href="/image/cases/jobs/image-4.jpg"><img src="/image/cases/jobs/image-4.jpg" alt="Страница поиска вакансий" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/jobs/image-1.jpg"><img src="/image/cases/jobs/image-1.jpg" alt="Страница &quot;О нас&quot;" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/jobs/image-3.jpg"><img src="/image/cases/jobs/image-3.jpg" alt="Главная страница" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/jobs/image-2.jpg"><img src="/image/cases/jobs/image-2.jpg" alt="Ввод запроса на главной странице" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/jobs/image-5.jpg"><img src="/image/cases/jobs/image-5.jpg" alt="Мобильная" loading="lazy" /></a>
-</figure>

@@ -6,7 +6,6 @@ seoDescription: Корпоративный сайт для энергосбыт�
   помощью Bootstrap и CMS 1С-Битрикс.
 year: 2020
 sort: 1
-layout: project
 tags:
   - CMS
 published: true
@@ -16,6 +15,8 @@ icons:
   - devicon:bootstrap
   - devicon:php
 ---
+
+import Gallery from "../../../components/Gallery.astro";
 
 # Сайт энергосбытовой компании
 
@@ -32,8 +33,10 @@ icons:
 - Gulp
 - 1C-Bitrix CMS
 
-## Скриншоты
+<Gallery
+  id="gallery-power-supply-company-website"
+  images={[
+    { large: "/image/cases/novit/noviten-1.jpg", thumb: "/image/cases/novit/noviten-1.jpg", alt: "Главная" },
+  ]}
+/>
 
-<figure>
-  <a href="/image/cases/novit/noviten-1.jpg"><img src="/image/cases/novit/noviten-1.jpg" alt="Главная" loading="lazy" /></a>
-</figure>

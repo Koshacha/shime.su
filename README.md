@@ -28,7 +28,7 @@ The old layouts are represented by a `layout` prop on `BaseLayout`
 ## Requirements
 
 - Node.js 18.20+ / 20.3+ / 22+
-- Astro 5 (the only dependency)
+- Astro 5 with `@astrojs/mdx` (for case pages that embed components)
 
 ## Commands
 
@@ -58,14 +58,15 @@ locale is Russian, so Russian URLs are unprefixed):
 
 ```
 astro/
-├── astro.config.mjs          # Astro + built-in i18n routing
-├── package.json              # single dependency: astro
+├── astro.config.mjs          # Astro + built-in i18n routing + MDX
+├── package.json              # astro + @astrojs/mdx
 ├── public/
 │   ├── docs/                 # CV PDFs referenced from the dictionaries
 │   └── image/                # images used by pages and case galleries
 └── src/
     ├── components/
     │   ├── ContactsBlock.astro
+    │   ├── Gallery.astro     # image grid + popover lightbox, no JavaScript
     │   ├── LanguageSwitcher.astro
     │   ├── MobileMenu.astro
     │   ├── Navigation.astro
@@ -75,8 +76,8 @@ astro/
     │   ├── WorkItem.astro
     │   └── pages/            # per-page content components
     ├── content/
-    │   └── cases/{ru,en}/*.md # case pages, text preserved from Nuxt content
-    ├── content.config.js     # Astro content collections (globs, no schema)
+    │   └── cases/{ru,en}/*.{md,mdx} # case pages, text preserved from Nuxt content
+    ├── content.config.js     # Astro content collections (md + mdx globs, no schema)
     ├── data/
     │   ├── navigation.js     # navigation entries and the active-route helper
     │   ├── pages.js          # per-locale page copy and SEO meta
@@ -143,30 +144,58 @@ script or an SSR adapter plus middleware.
 
 ## Content
 
-Case pages live as Markdown in `src/content/cases/{ru,en}/`. Entry ids are the
-raw file names, so `/cases/Plants Store` stays `/cases/Plants Store`
-(`encodeURI` is applied in links). The only transformation applied to the
-source Markdown was converting the `::gallery` MDC blocks into plain
-`<figure>` + `<img>` markup, because the gallery component was a Vue/Fancybox
-component.
+Case pages live as Markdown or MDX in `src/content/cases/{ru,en}/`. Entry ids are
+the raw file names without the extension, so `/cases/Plants Store` stays
+`/cases/Plants Store` (`encodeURI` is applied in links) whether the file is
+`.md` or `.mdx`.
+
+Pages that show screenshots are `.mdx`, so they can embed the gallery component:
+
+```mdx
+---
+title: Marketplace
+---
+
+import Gallery from "../../../components/Gallery.astro";
+
+<Gallery
+  id="marketplace"
+  images={[
+    { large: "/image/cases/nvst/image-2.jpg", alt: "Landing page" },
+    { large: "/image/cases/nvst/image-2.jpg", thumb: "/image/cases/nvst/image-2.jpg", alt: "Landing page" },
+  ]}
+/>
+```
+
+`id` must be unique per page (it becomes the popover/slide ids), `large` is the
+full-size image, `thumb` is optional (it falls back to `large`) and `alt` is
+optional. The component renders a preview grid and a full-screen lightbox built
+on the native Popover API: clicking a preview opens the popover, Esc or the ×
+button closes it, and the previous/next arrows are plain in-page anchors
+(`#<id>-slide-<n>`) into a scroll-snap container. No JavaScript is involved.
+
+Note: an `.mdx` file must not declare a `layout` field in its frontmatter —
+`@astrojs/mdx` treats it as a real layout import (`import Layout from "project"`)
+and the build fails. Case pages get their layout from `BaseLayout` in
+`cases/[slug].astro` instead, so the field was dropped from the converted files.
 
 ## Not migrated (out of scope for this stage)
 
 All client-side behaviour and motion: header scroll state (`isScrolled`
 background), logo tooltip, hover tooltips, the PrismaticBackground canvas on
-the home page, the Fancybox lightbox and 2-column gallery masonry, tag
-filtering (`?tag=`), `scroll-behavior: smooth`, transitions/hover animations
-(`TheButton` scale, `motion-v` layout/link animations), and icon rendering on
-project cards (Devicon set). Analytics (Umami), sitemap, robots, image
-optimisation and browser language detection/cookie redirects are also still
-missing.
+the home page, the 2-column gallery masonry and tag filtering (`?tag=`),
+`scroll-behavior: smooth`, transitions/hover animations (`TheButton` scale,
+`motion-v` layout/link animations), and icon rendering on project cards
+(Devicon set). Analytics (Umami), sitemap, robots, image optimisation and
+browser language detection/cookie redirects are also still missing.
 
 Some of the old interactive bits were rebuilt without JavaScript instead: the
 language switcher, the footer contacts panel (both native popovers, so Esc and
 light-dismiss come for free), the mobile menu (a full-screen popover opened by
-the header burger), and the visibility of the scroll-to-top link (a CSS
-scroll-driven animation that also keeps it hidden on pages that do not
-scroll).
+the header burger), the case-page image gallery (`Gallery.astro`: a popover
+lightbox with an anchor-driven scroll-snap slider), and the visibility of the
+scroll-to-top link (a CSS scroll-driven animation that also keeps it hidden on
+pages that do not scroll).
 
 Fonts: the source loaded "Neue Montreal" / "Inter" through `@nuxt/fonts`; no
 font files existed in the repository, so the CSS keeps the same font stacks and

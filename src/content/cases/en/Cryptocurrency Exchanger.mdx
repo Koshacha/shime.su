@@ -17,6 +17,8 @@ icons:
   - devicon:tailwindcss
 ---
 
+import Gallery from "../../../components/Gallery.astro";
+
 # Cryptocurrency Exchanger
 
 ## Introduction
@@ -69,16 +71,12 @@ export interface ClientSocket extends Socket<ServerToClientEvents> {
 }
 ```
 
-## Screenshots
+<Gallery
+  id="gallery-cryptocurrency-exchanger"
+  images={[
+    { large: "/image/cases/dswp/image-1.jpg", thumb: "/image/cases/dswp/image-1.jpg", alt: "Widget" },
+    { large: "/image/cases/dswp/image-3.jpg", thumb: "/image/cases/dswp/image-3.jpg", alt: "Payment page" },
+    { large: "/image/cases/dswp/image-2.jpg", thumb: "/image/cases/dswp/image-2.jpg", alt: "Advantages" },
+  ]}
+/>
 
-<figure>
-  <a href="/image/cases/dswp/image-1.jpg"><img src="/image/cases/dswp/image-1.jpg" alt="Widget" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/dswp/image-3.jpg"><img src="/image/cases/dswp/image-3.jpg" alt="Payment page" loading="lazy" /></a>
-</figure>
-
-<figure>
-  <a href="/image/cases/dswp/image-2.jpg"><img src="/image/cases/dswp/image-2.jpg" alt="Advantages" loading="lazy" /></a>
-</figure>
