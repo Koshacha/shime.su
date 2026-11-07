@@ -216,3 +216,42 @@
     display: none;
   }
 }
+
+/*
+ * The button is revealed only after the page has actually been scrolled down.
+ *
+ * A scroll-driven animation maps the scroll progress of the document to the
+ * button: `0` at the top, `1` at the bottom, so the button fades in once the
+ * first `20rem` have been scrolled and is hidden at the top of the page.
+ * `scroll(root block)` is inactive on a document without a scrollbar (e.g. the
+ * home page), and an animation whose timeline is inactive does not apply, so
+ * the button keeps its hidden styles there. No JavaScript is involved.
+ *
+ * Browsers without scroll-driven animations ignore the block entirely and
+ * keep the previous behaviour (the button is always visible).
+ */
+@supports (animation-timeline: scroll()) {
+  .footer__back-to-top {
+    opacity: 0;
+    visibility: hidden;
+
+    animation-name: footer-back-to-top;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+    animation-range: 20rem 28rem;
+  }
+
+  @keyframes footer-back-to-top {
+    from {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    to {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}
