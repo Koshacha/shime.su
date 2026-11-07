@@ -261,15 +261,20 @@ body:has(.mobile-menu:popover-open) {
 }
 
 /*
- * `Contacts.vue`: the summary plays the role of the secondary "Contact"
- * button, the panel is `absolute bottom-full mb-2 right-0 w-64 bg-secondary
- * rounded-lg shadow-lg p-4 border border-accent/10`.
+ * `Contacts.vue`: the trigger plays the role of the secondary "Contact"
+ * button, the panel is `w-64 bg-secondary rounded-lg shadow-lg p-4
+ * border border-accent/10` opened upwards.
+ *
+ * Like the language switcher, the panel is a native popover (top layer, Esc
+ * and light-dismiss handled by the browser) placed above the trigger with CSS
+ * Anchor Positioning: the right edges are aligned and the card grows to the
+ * left.
  */
 .contacts {
-  position: relative;
+  display: flex;
 }
 
-.contacts > summary {
+.contacts__trigger {
   display: inline-flex;
   align-items: center;
   padding: var(--space-2) var(--space-4);
@@ -278,24 +283,22 @@ body:has(.mobile-menu:popover-open) {
   background-color: var(--color-secondary);
   color: var(--color-text-secondary);
   font-weight: 500;
-  list-style: none;
 
-  &::-webkit-details-marker {
-    display: none;
-  }
-
-  &::marker {
-    content: "";
-  }
+  /* the anchor the popover below is positioned against */
+  anchor-name: --contacts;
 }
 
 .contacts__panel {
-  position: absolute;
-  inset-block-end: 100%;
-  inset-inline-end: 0;
-  z-index: 40;
+  /* A popover is `position: fixed; inset: 0; margin: auto` by default; the
+     reset below removes that centring so the card can follow the anchor. */
+  inset: auto;
+  margin: 0 0 var(--space-2);
+
+  position-anchor: --contacts;
+  position-area: top span-left;
+  position-try-fallbacks: flip-block;
+
   width: var(--size-menu-panel);
-  margin-block-end: var(--space-2);
   padding: var(--space-4);
   border: var(--border-hairline);
   border-radius: var(--radius-lg);
@@ -325,5 +328,20 @@ body:has(.mobile-menu:popover-open) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
+  }
+}
+
+/* Browsers without anchor positioning: pin the card above the bottom right
+   corner of the footer, where the trigger sits. */
+@supports not (position-anchor: --contacts) {
+  .contacts__panel {
+    position: fixed;
+    inset-block-end: 5.5rem;
+    inset-inline-end: var(--space-6);
+    margin: 0;
+
+    @media (min-width: 768px) {
+      inset-inline-end: var(--space-12);
+    }
   }
 }

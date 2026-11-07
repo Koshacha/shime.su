@@ -4,12 +4,22 @@ import { contacts } from "../data/site.js";
 
 const { lang } = Astro.props;
 const { t } = useTranslations(lang);
+
+/*
+ * The footer "Contact" dropdown is built on the native Popover API, exactly
+ * like the language switcher: the trigger carries `popovertarget`, the panel
+ * is the popover itself. Opening, light-dismiss (click outside) and closing
+ * with Esc are handled by the browser, so no client-side JavaScript is needed.
+ */
+const panelId = "contacts-panel";
 ---
 
-<details class="contacts">
-  <summary>{t("footer.contact")}</summary>
+<nav class="contacts" aria-label={t("footer.contact")}>
+  <button type="button" class="contacts__trigger" popovertarget={panelId}>
+    {t("footer.contact")}
+  </button>
 
-  <div class="contacts__panel">
+  <div id={panelId} popover class="contacts__panel">
     <div>
       <p>Email</p>
       <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
@@ -28,4 +38,5 @@ const { t } = useTranslations(lang);
       </ul>
     </div>
   </div>
-</details>
+</nav>
+
