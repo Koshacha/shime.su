@@ -2,7 +2,7 @@
 export const site = {
   name: "Ilya Mazunin - Vue.js Developer",
   url: "https://shime.su",
-  updateDate: "12.9.2025",
+  updateDate: "7.11.2026",
   yandexVerification: "736e38214d13864b",
 };
 

@@ -14,7 +14,7 @@ export const workExperience = {
     {
       id: 3,
       company: "ConStyle Studio",
-      period: "2022 - 2025",
+      period: "2022 - 2026",
       position: "Web Developer",
       intro: "Разрабатывал бэкенд на PHP. Создавал приложения с помощью Alpine.js",
       description: [
@@ -56,7 +56,7 @@ export const workExperience = {
     {
       id: 3,
       company: "ConStyle Studio",
-      period: "2022 - 2025",
+      period: "2022 - 2026",
       position: "Web Developer",
       intro: "Worked in backend development in PHP. Created apps with Alpine.js",
       description: [
