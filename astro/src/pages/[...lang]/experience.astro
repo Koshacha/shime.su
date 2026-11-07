@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ExperiencePageContent from "../../components/pages/ExperiencePageContent.astro";
+import { pages } from "../../data/pages.js";
+import { getLocale, localeStaticPaths } from "../../i18n/index.js";
+
+// One route serves both locales: "/experience" (ru) and "/en/experience" (en).
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const lang = getLocale(Astro);
+const meta = pages[lang].experience;
+---
+
+<BaseLayout title={meta.title} description={meta.description} lang={lang}>
+  <ExperiencePageContent lang={lang} />
+</BaseLayout>

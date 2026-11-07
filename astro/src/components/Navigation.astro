@@ -16,7 +16,7 @@ const stripped = stripLocale(path).replace(/\/$/, "") || "/";
 const current = stripped.startsWith("/cases") ? "/cases" : stripped;
 ---
 
-<nav>
+<nav class="navigation">
   <ul>
     {
       items.map((item) => (
@@ -26,6 +26,9 @@ const current = stripped.startsWith("/cases") ? "/cases" : stripped;
             aria-current={item.path === current ? "page" : undefined}
           >
             {t(`nav.${item.key}`)}
+            {item.path === current && (
+              <span class="navigation__pill" aria-hidden="true" />
+            )}
           </a>
         </li>
       ))

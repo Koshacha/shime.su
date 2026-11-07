@@ -52,7 +52,9 @@
   --space-1: 0.25rem;
   --space-1-5: 0.375rem;
   --space-2: 0.5rem;
+  --space-2-5: 0.625rem;
   --space-3: 0.75rem;
+  --space-3-5: 0.875rem;
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
@@ -67,11 +69,13 @@
   --size-content: 48rem; /* max-w-3xl */
   --size-card-media: 12rem; /* h-48 */
   --size-menu-panel: 16rem; /* w-64 */
+  --size-menu-dropdown: 13rem; /* w-52 */
 
   /* Radii */
   --radius-sm: 0.125rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
   --radius-full: 9999px;
 
   /* Shadows */

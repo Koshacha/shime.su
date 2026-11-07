@@ -23,47 +23,146 @@
 
   &[aria-current="page"] {
     color: var(--color-text-primary);
+  }
+}
 
-    /* the moving pill of the active link */
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: var(--radius-full);
+/*
+ * The pill of the active link.
+ *
+ * It is a real element (and not an `::after`) because it is the element that
+ * travels between pages: `view-transition-name` pairs the pill of the old
+ * document with the pill of the new one, so a navigation morphs it from one
+ * link to the other (see `view-transitions.css`).
+ */
+.navigation__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  pointer-events: none;
+  view-transition-name: nav-pill;
+}
+
+/*
+ * Language dropdown, rebuilt on the native Popover API.
+ *
+ * Trigger: a `px-3.5 py-1.5 rounded-full bg-secondary` pill showing the code
+ * of the current locale. Menu: a `w-52 rounded-xl border border-accent/10
+ * bg-secondary p-1.5 shadow-xl` card with one `px-4 py-2.5` row per locale.
+ *
+ * The menu is a popover, so it is rendered in the top layer (no stacking
+ * context or ancestor `overflow` of the header can clip it) and is placed
+ * under the pill with CSS Anchor Positioning: both right edges are aligned
+ * and the card grows to the left, exactly like the reference screenshot.
+ */
+.language-switcher {
+  display: flex;
+}
+
+.language-switcher__trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1-5) var(--space-3-5);
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+  color: var(--color-text-primary);
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: var(--leading-base);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  /* the anchor the popover below is positioned against */
+  anchor-name: --language-switcher;
+
+  &:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--color-accent) 12%,
+      var(--color-secondary)
+    );
+  }
+}
+
+.language-switcher__menu {
+  /* A popover is `position: fixed; inset: 0; margin: auto` by default; the
+     reset below removes that centring so the card can follow the anchor. */
+  inset: auto;
+  margin: var(--space-2) 0 0;
+
+  position-anchor: --language-switcher;
+  position-area: bottom span-left;
+  position-try-fallbacks: flip-block;
+
+  width: var(--size-menu-dropdown);
+  padding: var(--space-1-5);
+  border: var(--border-hairline);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-secondary);
+  box-shadow: var(--shadow-xl);
+
+  /* fade + slight slide in; `display` and `overlay` take part in the
+     transition so the closing state animates too */
+  opacity: 0;
+  translate: 0 calc(-1 * var(--space-1));
+  transition:
+    opacity 0.15s ease-out,
+    translate 0.15s ease-out,
+    display 0.15s allow-discrete,
+    overlay 0.15s allow-discrete;
+
+  &:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  a {
+    display: block;
+    padding: var(--space-2-5) var(--space-4);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    color: var(--color-text-secondary);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+
+    &:hover {
       background-color: color-mix(
         in srgb,
-        var(--color-accent) 20%,
+        var(--color-accent) 10%,
         transparent
       );
-      pointer-events: none;
+      color: var(--color-text-primary);
+    }
+
+    &[aria-current="page"] {
+      color: var(--color-text-primary);
     }
   }
 }
 
-/* `LanguageSwither.vue` used a single `px-3 py-1.5 rounded-full bg-secondary`
-   button; the Astro version lists both locales inside the same pill */
-.language-switcher ul {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding-inline: var(--space-1-5);
-  border-radius: var(--radius-full);
-  background-color: var(--color-secondary);
+/* the first frame the popover is painted in, before it fades in */
+@starting-style {
+  .language-switcher__menu:popover-open {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--space-1));
+  }
 }
 
-.language-switcher a {
-  display: block;
-  padding: var(--space-1-5) var(--space-3);
-  border-radius: var(--radius-full);
-  color: var(--color-text-secondary);
+/* Browsers without anchor positioning: pin the card under the right edge of
+   the header, where the trigger sits at every breakpoint. */
+@supports not (position-anchor: --language-switcher) {
+  .language-switcher__menu {
+    position: fixed;
+    inset-block-start: 3.75rem;
+    inset-inline-end: var(--space-6);
+    margin: 0;
 
-  &:hover {
-    color: var(--color-text-primary);
-  }
-
-  &[aria-current="page"] {
-    color: var(--color-text-primary);
-    background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    @media (min-width: 768px) {
+      inset-inline-end: var(--space-12);
+    }
   }
 }
 

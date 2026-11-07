@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AboutPageContent from "../../components/pages/AboutPageContent.astro";
+import { pages } from "../../data/pages.js";
+import { getLocale, localeStaticPaths } from "../../i18n/index.js";
+
+// One route serves both locales: "/me" (ru) and "/en/me" (en).
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const lang = getLocale(Astro);
+const meta = pages[lang].me;
+---
+
+<BaseLayout title={meta.title} description={meta.description} lang={lang}>
+  <AboutPageContent lang={lang} />
+</BaseLayout>

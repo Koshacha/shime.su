@@ -10,11 +10,19 @@ const meta = pages[lang].notFound;
 const { t } = useTranslations(lang);
 ---
 
-<BaseLayout title={meta.title} lang={lang} path="/404" showFooter={false}>
-  <section>
-    <h1>404</h1>
-    <p>見つかりません</p>
-    <p>{t("not-found.title")}</p>
-    <a href="/">{t("not-found.button")}</a>
+<BaseLayout
+  title={meta.title}
+  lang={lang}
+  path="/404"
+  layout="error"
+  showFooter={false}
+>
+  <section class="error">
+    <div class="error__body">
+      <h1 class="error__code">404</h1>
+      <p class="error__title">見つかりません</p>
+      <p class="error__message">{t("not-found.title")}</p>
+      <a class="error__button" href="/">{t("not-found.button")}</a>
+    </div>
   </section>
 </BaseLayout>

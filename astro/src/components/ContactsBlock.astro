@@ -6,24 +6,26 @@ const { lang } = Astro.props;
 const { t } = useTranslations(lang);
 ---
 
-<details>
+<details class="contacts">
   <summary>{t("footer.contact")}</summary>
 
-  <div>
-    <p>Email</p>
-    <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
-  </div>
+  <div class="contacts__panel">
+    <div>
+      <p>Email</p>
+      <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+    </div>
 
-  <div>
-    <p>{t("contacts.elsewhere")}</p>
-    <ul>
-      {
-        contacts.elsewhereLinks.map((link) => (
-          <li>
-            <a href={link.value}>{link.name}</a>
-          </li>
-        ))
-      }
-    </ul>
+    <div>
+      <p>{t("contacts.elsewhere")}</p>
+      <ul>
+        {
+          contacts.elsewhereLinks.map((link) => (
+            <li>
+              <a href={link.value}>{link.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </details>

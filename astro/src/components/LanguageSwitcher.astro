@@ -7,20 +7,43 @@ import {
 } from "../i18n/index.js";
 
 const { lang, path } = Astro.props;
+
+/*
+ * The dropdown is built on the native Popover API: the trigger carries
+ * `popovertarget`, the list is the popover itself. Opening, light-dismiss
+ * (click outside) and closing with Esc are handled by the browser, so the
+ * component needs no client-side JavaScript at all.
+ */
+const menuId = "language-switcher-menu";
+
+const items = locales.map((code) => ({
+  code,
+  name: localeNames[code],
+  url: href(switchLocalePath(path, code)),
+  current: code === lang,
+}));
 ---
 
-<nav aria-label="Language">
-  <ul>
+<nav class="language-switcher" aria-label="Language">
+  <button
+    type="button"
+    class="language-switcher__trigger"
+    popovertarget={menuId}
+  >
+    {lang.toUpperCase()}
+  </button>
+
+  <ul id={menuId} popover class="language-switcher__menu">
     {
-      locales.map((code) => (
+      items.map((item) => (
         <li>
           <a
-            href={href(switchLocalePath(path, code))}
-            hreflang={code}
-            lang={code}
-            aria-current={code === lang ? "page" : undefined}
+            href={item.url}
+            hreflang={item.code}
+            lang={item.code}
+            aria-current={item.current ? "page" : undefined}
           >
-            {localeNames[code]}
+            {item.name}
           </a>
         </li>
       ))

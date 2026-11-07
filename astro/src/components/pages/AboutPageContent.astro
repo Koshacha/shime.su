@@ -2,10 +2,10 @@
 import { pages } from "../../data/pages.js";
 
 const { lang } = Astro.props;
-const page = pages[lang] ?? pages.ru;
+const page = pages[lang]?.me ?? pages.ru.me;
 ---
 
-<section>
+<section class="about-sections">
   {
     page.sections.map((section) => (
       <section>

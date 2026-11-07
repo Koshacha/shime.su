@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProjectsPageContent from "../../../components/pages/ProjectsPageContent.astro";
+import { pages } from "../../../data/pages.js";
+import { getLocale, localeStaticPaths } from "../../../i18n/index.js";
+
+// One route serves both locales: "/cases" (ru) and "/en/cases" (en).
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const lang = getLocale(Astro);
+const meta = pages[lang].cases;
+---
+
+<BaseLayout title={meta.title} description={meta.description} lang={lang}>
+  <ProjectsPageContent lang={lang} />
+</BaseLayout>

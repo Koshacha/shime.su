@@ -19,6 +19,9 @@ html {
   -webkit-text-size-adjust: 100%;
   -moz-tab-size: 4;
   tab-size: 4;
+  /* Always reserve the scrollbar gutter so pages with and without a
+     vertical scrollbar keep the same content width (no horizontal shift) */
+  scrollbar-gutter: stable;
 }
 
 body,

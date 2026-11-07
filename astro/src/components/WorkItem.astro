@@ -2,17 +2,17 @@
 const { item } = Astro.props;
 ---
 
-<article>
-  <p>{item.period}</p>
+<article class="work-item">
+  <p class="work-item__period">{item.period}</p>
 
-  <h3>{item.company}</h3>
-  <p>{item.position}</p>
+  <h3 class="work-item__company">{item.company}</h3>
+  <p class="work-item__position">{item.position}</p>
 
-  <p>{item.intro}</p>
+  <p class="work-item__intro">{item.intro}</p>
 
   {
     item.description?.length > 0 && (
-      <ul>
+      <ul class="work-item__list">
         {item.description.map((line) => (
           <li>{line}</li>
         ))}

@@ -118,6 +118,12 @@
   padding: var(--space-4) var(--space-6);
   background-color: transparent;
 
+  /* The header is identical on every page, so it is captured as its own
+     snapshot during a cross-document view transition: it is repainted in
+     place while the page content cross-fades, and only the pill of the active
+     navigation link visibly moves (see `view-transitions.css`). */
+  view-transition-name: site-header;
+
   @media (min-width: 768px) {
     padding-inline: var(--space-12);
   }

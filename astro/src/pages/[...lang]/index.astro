@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import HomePageContent from "../../components/pages/HomePageContent.astro";
+import { pages } from "../../data/pages.js";
+import { getLocale, localeStaticPaths } from "../../i18n/index.js";
+
+// One route serves the home page of both locales:
+//   ru -> "/", en -> "/en".
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const lang = getLocale(Astro);
+const meta = pages[lang].home;
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  lang={lang}
+  layout="main"
+>
+  <HomePageContent lang={lang} />
+</BaseLayout>

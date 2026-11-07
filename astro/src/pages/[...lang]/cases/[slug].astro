@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getLocale, localeParam, locales } from "../../../i18n/index.js";
+
+// Case entries are stored per locale, and one route serves all of them:
+//   /cases/<file name> (ru) and /en/cases/<file name> (en).
+export async function getStaticPaths() {
+  const collections = { ru: "casesRu", en: "casesEn" };
+  const perLocale = await Promise.all(
+    locales.map(async (lang) => ({
+      lang,
+      entries: await getCollection(collections[lang]),
+    }))
+  );
+
+  return perLocale.flatMap(({ lang, entries }) =>
+    entries.map((entry) => ({
+      params: { lang: localeParam(lang), slug: entry.id },
+      props: { entry },
+    }))
+  );
+}
+
+const lang = getLocale(Astro);
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const title = entry.data.title;
+const description = entry.data.seoDescription ?? entry.data.description ?? "";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang={lang}
+  layout="content"
+>
+  <article class="markdown-body">
+    <Content />
+  </article>
+</BaseLayout>

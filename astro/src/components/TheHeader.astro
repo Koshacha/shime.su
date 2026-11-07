@@ -7,15 +7,31 @@ const { lang, path } = Astro.props;
 const { t } = useTranslations(lang);
 ---
 
-<header>
-  <a href={href(localizePath("/", lang))}>
-    <span>示す</span>
-    <span>[shimesu]</span>
-  </a>
+<header class="header">
+  <div class="header__inner container">
+    <div class="header__brand">
+      <a class="header__logo" href={href(localizePath("/", lang))}>
+        <span class="header__logo-mark">示す</span>
+      </a>
 
-  <Navigation lang={lang} path={path} />
+      <Navigation lang={lang} path={path} />
+    </div>
 
-  <LanguageSwitcher lang={lang} path={path} />
+    <!-- Mobile logo -->
+    <a
+      class="header__logo-mobile"
+      href={href(localizePath("/", lang))}
+    >
+      <span class="header__logo-mark">示す</span>
+      <span class="header__logo-name">[shimesu]</span>
+    </a>
 
-  <a href={t("resume")}>{t("nav.resume")}</a>
+    <div class="header__actions">
+      <LanguageSwitcher lang={lang} path={path} />
+
+      <a class="button header__resume" href={t("resume")}>
+        {t("nav.resume")}
+      </a>
+    </div>
+  </div>
 </header>

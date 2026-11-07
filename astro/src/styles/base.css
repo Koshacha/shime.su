@@ -5,6 +5,7 @@
  * the `body` rule from `tailwind.css` (colours, smoothing) and the inherited
  * `font-neue` / `bg-neutral-900` classes that were set on <body>.
  */
+
 body {
   display: flex;
   flex-direction: column;

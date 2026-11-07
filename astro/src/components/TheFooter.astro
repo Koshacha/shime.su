@@ -7,10 +7,14 @@ const { lang } = Astro.props;
 const { t } = useTranslations(lang);
 ---
 
-<footer>
-  <p>{t("footer.updated")}: {site.updateDate}</p>
+<footer class="footer">
+  <div class="footer__inner container">
+    <p>{t("footer.updated")}: {site.updateDate}</p>
 
-  <a href="#top">{t("footer.back-to-top")}</a>
+    <a class="button footer__back-to-top" href="#top">
+      {t("footer.back-to-top")}
+    </a>
 
-  <ContactsBlock lang={lang} />
+    <ContactsBlock lang={lang} />
+  </div>
 </footer>

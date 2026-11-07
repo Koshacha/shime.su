@@ -1,8 +1,9 @@
 ---
 import TheHeader from "../components/TheHeader.astro";
 import TheFooter from "../components/TheFooter.astro";
-import { defaultLocale, locales } from "../i18n/index.js";
+import { decodePath, getLocale, locales, normalizePath } from "../i18n/index.js";
 import { site } from "../data/site.js";
+import "../styles/global.css";
 
 const {
   title,
@@ -10,15 +11,16 @@ const {
   lang: langProp,
   path,
   showFooter = true,
+  // Mirrors the Nuxt layouts: "main" (home), "default", "content" (case
+  // pages) and "error". Only affects the static page shell CSS.
+  layout = "default",
 } = Astro.props;
 
-// The language of the page can be passed explicitly by each page,
-// or derived from the URL through Astro's built-in i18n support.
-const lang = locales.includes(langProp)
-  ? langProp
-  : Astro.currentLocale ?? defaultLocale;
-
-const currentPath = path ?? Astro.url.pathname;
+// Pages do not need to derive the language or the URL themselves: both come
+// from the shared i18n helpers, which read the `[...lang]` route parameter
+// first and fall back to the locale prefix of the requested URL.
+const lang = locales.includes(langProp) ? langProp : getLocale(Astro);
+const currentPath = normalizePath(path ?? decodePath(Astro.url.pathname));
 ---
 
 <!doctype html>
@@ -32,9 +34,19 @@ const currentPath = path ?? Astro.url.pathname;
   </head>
   <body id="top">
     <TheHeader lang={lang} path={currentPath} />
-    <main>
-      <slot />
-    </main>
-    {showFooter && <TheFooter lang={lang} />}
+
+    <div class="page" data-layout={layout}>
+      <main class="page__main">
+        <div class="page__inner">
+          <div class="page__container">
+            <div class="page__content">
+              <slot />
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {showFooter && <TheFooter lang={lang} />}
+    </div>
   </body>
 </html>

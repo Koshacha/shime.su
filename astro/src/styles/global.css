@@ -1,11 +1,13 @@
 /*
  * Single entry point for all styles. Imported once from `BaseLayout.astro`.
  *
- * Order matters: tokens → reset → base → layout → components.
+ * Order matters: tokens → reset → base → view transitions → layout →
+ * components.
  */
 @import "./tokens.css";
 @import "./reset.css";
 @import "./base.css";
+@import "./view-transitions.css";
 @import "./layout.css";
 @import "./content.css";
 @import "./components.css";
