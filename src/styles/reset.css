@@ -1,9 +1,3 @@
-/*
- * Minimal reset: the source project relied on Tailwind's preflight, so the
- * rules below reproduce the parts of it that affect the rendered layout
- * (box-sizing, zeroed margins, unstyled lists, border defaults, media
- * elements, tables, form controls).
- */
 *,
 ::before,
 ::after {
@@ -19,8 +13,6 @@ html {
   -webkit-text-size-adjust: 100%;
   -moz-tab-size: 4;
   tab-size: 4;
-  /* Always reserve the scrollbar gutter so pages with and without a
-     vertical scrollbar keep the same content width (no horizontal shift) */
   scrollbar-gutter: stable;
 }
 

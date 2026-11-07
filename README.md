@@ -7,20 +7,25 @@ JavaScript and no UI frameworks.
 ## Styling
 
 The old project styled everything with Tailwind. The Tailwind utilities are
-translated to plain, modern CSS in `src/styles/` (imported once from
+translated to plain, modern CSS. Everything that belongs to a component lives
+in the `<style>` block of that `.astro` component (Astro scoped styles), while
+only truly global CSS stays in `src/styles/` (imported once from
 `BaseLayout.astro`):
 
 | File | Contents |
 | --- | --- |
+| `global.css` | Entry point: imports the files below |
 | `tokens.css` | CSS custom properties: colours, fonts, type scale, spacing, radii, shadows |
 | `fonts.css` | Self-hosted `@font-face` rules for PP Neue Montreal (`public/fonts/`) |
 | `reset.css` | The parts of Tailwind's preflight that affect layout |
-| `base.css` | `body` typography, `.container`, `.button` primitives |
-| `layout.css` | Page shell (`main` / `default` / `content` / `error`), header, footer |
+| `base.css` | `body` typography, `.container`, `.button` primitives shared by header and footer |
+| `view-transitions.css` | Cross-document view transitions (`nav-pill`, `site-header`) |
 | `content.css` | Prose rules of the old `.content` block, markdown body, page block spacing |
-| `components.css` | Navigation, mobile menu, language switcher, footer contacts popover |
-| `projects.css` | Project grid and card |
-| `blocks.css` | Work items, 404 page |
+
+Component styles live next to their markup: `BaseLayout.astro` (page shell),
+`TheHeader.astro`, `TheFooter.astro`, `Navigation.astro`, `MobileMenu.astro`,
+`LanguageSwitcher.astro`, `ContactsBlock.astro`, `ProjectCard.astro`,
+`WorkItem.astro`, `Gallery.astro`, `pages/*.astro` and `pages/404.astro`.
 
 The old layouts are represented by a `layout` prop on `BaseLayout`
 (`main` for the home page, `content` for case pages, `error` for 404,
@@ -91,17 +96,14 @@ astro/
     │   └── index.js          # t(), getLocale(), localeStaticPaths(), localizePath()
     ├── layouts/
     │   └── BaseLayout.astro
-    ├── styles/               # plain CSS (was Tailwind in the Nuxt project)
+    ├── styles/               # global CSS only (component CSS lives in the components)
     │   ├── global.css        # imports the files below
     │   ├── fonts.css         # @font-face for the self-hosted PP Neue Montreal
     │   ├── tokens.css
     │   ├── reset.css
     │   ├── base.css
-    │   ├── layout.css
-    │   ├── content.css
-    │   ├── components.css
-    │   ├── projects.css
-    │   └── blocks.css
+    │   ├── view-transitions.css
+    │   └── content.css
     └── pages/                # routes
         ├── 404.astro
         └── [...lang]/        # one file per page, serves both locales

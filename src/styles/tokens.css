@@ -1,31 +1,17 @@
-/*
- * Design tokens of the source Nuxt site.
- *
- * Values come from three places in `old/`:
- *   - `app/assets/css/tailwind.css` (:root block)
- *   - the Tailwind theme extension (colours, font families)
- *   - the Tailwind utilities that the old markup used (type scale, spacing,
- *     radii, shadows), which are Tailwind's defaults.
- */
 :root {
   color-scheme: dark;
 
-  /* Colours */
   --color-primary: #1a1a1a;
   --color-secondary: #2c2c2c;
-  --color-accent: #c4c4c4; /* theme.extend.colors.accent */
-  --color-accent-soft: #d1d1d1; /* `--accent` variable in tailwind.css */
+  --color-accent: #c4c4c4;
+  --color-accent-soft: #d1d1d1;
   --color-text-primary: #f0f0f0;
   --color-text-secondary: #a0a0a0;
-  --color-neutral-900: #171717; /* neutral-900, used by the mobile menu */
+  --color-neutral-900: #171717;
 
-  /* Font families
-     `--font-neue` is the self-hosted PP Neue Montreal declared in `fonts.css`
-     (`public/fonts/*.woff2`); the remaining entries are fallbacks only. */
   --font-sans: "Inter", system-ui, sans-serif;
   --font-neue: "PP Neue Montreal", "Neue Montreal", system-ui, sans-serif;
 
-  /* Font sizes */
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
@@ -36,7 +22,6 @@
   --text-6xl: 3.75rem;
   --text-8xl: 6rem;
 
-  /* Line heights (unitless equivalents of the Tailwind pairs) */
   --leading-sm: 1.4286;
   --leading-base: 1.5;
   --leading-lg: 1.5556;
@@ -50,7 +35,6 @@
   --leading-snug: 1.375;
   --leading-relaxed: 1.625;
 
-  /* Spacing scale (0.25rem steps, as in Tailwind) */
   --space-1: 0.25rem;
   --space-1-5: 0.375rem;
   --space-2: 0.5rem;
@@ -65,22 +49,19 @@
   --space-24: 6rem;
   --space-48: 12rem;
 
-  /* Sizes */
-  --size-container: 80rem; /* max-w-7xl */
-  --size-hero: 64rem; /* max-w-5xl */
-  --size-content: 48rem; /* max-w-3xl */
-  --size-card-media: 12rem; /* h-48 */
-  --size-menu-panel: 16rem; /* w-64 */
-  --size-menu-dropdown: 13rem; /* w-52 */
+  --size-container: 80rem;
+  --size-hero: 64rem;
+  --size-content: 48rem;
+  --size-card-media: 12rem;
+  --size-menu-panel: 16rem;
+  --size-menu-dropdown: 13rem;
 
-  /* Radii */
   --radius-sm: 0.125rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
   --radius-full: 9999px;
 
-  /* Shadows */
   --shadow-md:
     0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg:
@@ -88,7 +69,6 @@
   --shadow-xl:
     0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 
-  /* Recurring `border-accent/10` from the source markup */
   --border-hairline: 1px solid
     color-mix(in srgb, var(--color-accent) 10%, transparent);
 }

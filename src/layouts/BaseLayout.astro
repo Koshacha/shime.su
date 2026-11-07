@@ -59,3 +59,75 @@ const currentPath = normalizePath(path ?? decodePath(Astro.url.pathname));
     </div>
   </body>
 </html>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  .page__main {
+    flex-grow: 1;
+  }
+
+  .page__container {
+    width: 100%;
+    max-width: var(--size-container);
+    margin-inline: auto;
+  }
+
+  .page[data-layout="default"] .page__inner,
+  .page[data-layout="content"] .page__inner {
+    padding-block: var(--space-24) var(--space-16);
+    padding-inline: var(--space-6);
+
+    @media (min-width: 768px) {
+      padding-block-start: var(--space-48);
+      padding-inline: var(--space-12);
+    }
+  }
+
+  .page[data-layout="content"] .page__content {
+    max-width: var(--size-content);
+  }
+
+  .page[data-layout="error"] .page__inner {
+    padding-block: var(--space-48) var(--space-16);
+    padding-inline: var(--space-12);
+  }
+
+  .page[data-layout="main"] {
+    min-height: 100svh;
+  }
+
+  .page[data-layout="main"] .page__main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .page[data-layout="main"] .page__inner {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-block-start: var(--space-24);
+    padding-inline: var(--space-6);
+
+    @media (min-width: 768px) {
+      padding-block-start: 0;
+    }
+  }
+
+  .page[data-layout="main"] .page__container {
+    max-width: var(--size-hero);
+  }
+
+  .page[data-layout="main"] .page__content {
+    width: 100%;
+    margin-block: var(--space-12);
+    text-align: center;
+  }
+</style>

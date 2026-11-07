@@ -1,24 +1,7 @@
-/*
- * Cross-document View Transitions.
- *
- * Every page of the site is a standalone HTML document and every link is a
- * regular navigation (no client-side router is shipped), so the pages opt into
- * the browser's cross-document View Transition API: the browser snapshots the
- * old and the new document and animates between them on its own.
- *
- * Only one element is meant to travel: the pill of the active link in the
- * navigation. It carries the same `view-transition-name` (`nav-pill`, set in
- * `components.css`) on every page, so the browser pairs both states into one
- * group and morphs the pill from the old link to the new one.
- */
 @view-transition {
   navigation: auto;
 }
 
-/* Only the pill is animated: the documents themselves are swapped instantly
-   (no cross-fade of the page), so the new page is already in place when the
-   pill starts moving. `normal` blending — instead of the default
-   `plus-lighter` — makes the new snapshot simply cover the old one. */
 ::view-transition-group(root) {
   animation: none;
 }
@@ -29,10 +12,6 @@
   mix-blend-mode: normal;
 }
 
-/* The pill glides to its new link: the group animates the position and the
-   size of the snapshots, while the pair of images cross-fades in place (the
-   default `plus-lighter` blend keeps the translucent pill at a constant
-   alpha, so it never looks like two overlapping pills). */
 ::view-transition-group(nav-pill),
 ::view-transition-old(nav-pill),
 ::view-transition-new(nav-pill) {
@@ -40,16 +19,6 @@
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* The header has its own `view-transition-name` (`site-header`, set in
-   `layout.css`) and is identical on both pages: repaint the new state
-   immediately instead of cross-fading it, so the header stays put and the
-   moving pill is the only thing the eye follows.
-
-   The pill is captured on its own, so both header snapshots have a hole where
-   the pill lives — at different places. Compositing the snapshots with the
-   default `plus-lighter` blend would add the two images together and brighten
-   the header, while `normal` lets the old snapshot show through the hole the
-   new one leaves. */
 ::view-transition-group(site-header) {
   animation: none;
 }
@@ -60,14 +29,11 @@
   mix-blend-mode: normal;
 }
 
-/* Users who prefer reduced motion simply get instant navigations. */
 @media (prefers-reduced-motion: reduce) {
   @view-transition {
     navigation: none;
   }
 
-  /* Fallback for engines that do not accept `@view-transition` inside a
-     conditional group rule: collapse the animation instead. */
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {

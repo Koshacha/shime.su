@@ -20,3 +20,49 @@ const { item } = Astro.props;
     )
   }
 </article>
+
+<style>
+  .work-item {
+    position: relative;
+  }
+
+  .work-item .work-item__period {
+    margin-block-end: var(--space-4);
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    font-weight: 500;
+    color: var(--color-accent);
+  }
+
+  .work-item__company {
+    margin-block-end: var(--space-1);
+    font-family: var(--font-neue);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-2xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .work-item .work-item__position {
+    margin-block-end: var(--space-2);
+    font-family: var(--font-neue);
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+    color: var(--color-text-secondary);
+  }
+
+  .work-item .work-item__intro {
+    margin-block-end: var(--space-2);
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    color: var(--color-text-secondary);
+  }
+
+  .work-item__list {
+    font-size: var(--text-sm);
+
+    & > * + * {
+      margin-block-start: var(--space-1);
+    }
+  }
+</style>

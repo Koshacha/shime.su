@@ -27,3 +27,35 @@ const current = activeNavigationPath(path);
     }
   </ul>
 </nav>
+
+<style>
+  .navigation ul {
+    display: flex;
+    align-items: center;
+  }
+
+  .navigation a {
+    position: relative;
+    display: block;
+    padding: var(--space-1-5) var(--space-4);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+
+    &[aria-current="page"] {
+      color: var(--color-text-primary);
+    }
+  }
+
+  .navigation__pill {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-full);
+    background-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+    pointer-events: none;
+    view-transition-name: nav-pill;
+  }
+</style>

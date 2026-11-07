@@ -31,17 +31,11 @@ const words = page.home.text.trim().split(/\s+/);
 </section>
 
 <style>
-  /* Words float down into place: each one starts slightly above the line,
-     transparent, and settles into the baseline. The `--word-index` custom
-     property (set inline per word) produces the micro-pause between words,
-     so the animation runs once on page load, left to right. */
   .home-title__word {
     display: inline-block;
     animation-name: home-title-word;
     animation-duration: 0.6s;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    /* `both` fills backwards too, so a word stays hidden while it waits for
-       its turn instead of flashing in place before the delay elapses. */
     animation-fill-mode: both;
     animation-delay: calc(var(--word-index) * 80ms);
   }
@@ -58,7 +52,28 @@ const words = page.home.text.trim().split(/\s+/);
     }
   }
 
-  /* Users who prefer reduced motion get the headline immediately. */
+  :global(.page[data-layout="main"]) .home-title {
+    font-family: var(--font-neue);
+    font-size: var(--text-5xl);
+    line-height: var(--leading-tight);
+    font-weight: 400;
+    color: var(--color-text-secondary);
+    text-wrap: balance;
+
+    @media (max-width: 767px) {
+      text-align: start;
+    }
+
+    @media (max-width: 639px) {
+      font-weight: 700;
+    }
+
+    @media (min-width: 1024px) {
+      font-size: var(--text-6xl);
+      line-height: var(--leading-snug);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .home-title__word {
       animation: none;

@@ -38,3 +38,75 @@ const { t } = useTranslations(lang);
     </div>
   </div>
 </header>
+
+<style>
+  .header {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 50;
+    padding: var(--space-4) var(--space-6);
+    background-color: transparent;
+    view-transition-name: site-header;
+
+    @media (min-width: 768px) {
+      padding-inline: var(--space-12);
+    }
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header__brand {
+    position: relative;
+    display: none;
+    align-items: center;
+    padding: var(--space-1-5);
+    border-radius: var(--radius-full);
+    background-color: var(--color-secondary);
+
+    @media (min-width: 768px) {
+      display: flex;
+    }
+  }
+
+  .header__logo {
+    padding-inline: var(--space-4);
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+
+  .header__logo-mark {
+    color: var(--color-text-primary);
+  }
+
+  .header__logo-mobile {
+    font-size: var(--text-xl);
+    font-weight: 600;
+
+    @media (min-width: 768px) {
+      display: none;
+    }
+  }
+
+  .header__logo-name {
+    margin-inline-start: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .header__resume {
+    @media (max-width: 767px) {
+      display: none;
+    }
+  }
+</style>

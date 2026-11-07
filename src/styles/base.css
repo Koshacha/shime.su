@@ -1,11 +1,3 @@
-/*
- * Global typography and shared primitives.
- *
- * `body` reproduces `app/app.vue` (`min-h-screen flex flex-col text-lg`) plus
- * the `body` rule from `tailwind.css` (colours, smoothing) and the inherited
- * `font-neue` / `bg-neutral-900` classes that were set on <body>.
- */
-
 body {
   display: flex;
   flex-direction: column;
@@ -20,8 +12,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Tailwind's `container` utility as used by the header and footer:
-   full width, capped at each breakpoint, centred */
 .container {
   width: 100%;
   margin-inline: auto;
@@ -47,8 +37,6 @@ body {
   }
 }
 
-/* `TheButton.vue`: inline-flex items-center px-4 py-2 text-primary
-   rounded-full font-medium + variant colours */
 .button {
   display: inline-flex;
   align-items: center;

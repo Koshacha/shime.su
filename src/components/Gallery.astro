@@ -136,8 +136,6 @@ const slideId = (index: number) => `${id}-slide-${index}`;
 </div>
 
 <style>
-  /* Thumbnail grid — same rhythm as `.projects-grid`, sized to the prose
-     column (`--size-content`), so a case page gets 2–3 previews per row. */
   .gallery__grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
@@ -180,12 +178,6 @@ const slideId = (index: number) => `${id}-slide-${index}`;
     outline-offset: 2px;
   }
 
-  /*
-   * The popover is rendered in the top layer, so it covers the header and
-   * nothing on the page can clip it. A popover defaults to
-   * `position: fixed; inset: 0; margin: auto` with a small max-size — the
-   * declarations below stretch it over the whole viewport.
-   */
   .gallery__popover {
     inset: 0;
     width: 100%;
@@ -210,7 +202,6 @@ const slideId = (index: number) => `${id}-slide-${index}`;
     }
   }
 
-  /* the first frame the popover is painted in, before it fades in */
   @starting-style {
     .gallery__popover:popover-open {
       opacity: 0;
@@ -226,12 +217,10 @@ const slideId = (index: number) => `${id}-slide-${index}`;
     backdrop-filter: blur(8px);
   }
 
-  /* the open lightbox must not scroll the page behind it */
   :global(body:has(.gallery__popover:popover-open)) {
     overflow: hidden;
   }
 
-  /* Horizontal scroll-snap slider: one slide per viewport width. */
   .gallery__track {
     display: flex;
     width: 100%;
@@ -307,7 +296,6 @@ const slideId = (index: number) => `${id}-slide-${index}`;
     }
   }
 
-  /* the navigation layer passes clicks through to the image */
   .gallery__nav {
     position: absolute;
     inset-block: 0;

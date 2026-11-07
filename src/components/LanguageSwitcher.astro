@@ -50,3 +50,108 @@ const items = locales.map((code) => ({
     }
   </ul>
 </nav>
+
+<style>
+  .language-switcher {
+    display: flex;
+  }
+
+  .language-switcher__trigger {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1-5) var(--space-3-5);
+    border-radius: var(--radius-full);
+    background-color: var(--color-secondary);
+    color: var(--color-text-primary);
+    font-size: var(--text-base);
+    font-weight: 500;
+    line-height: var(--leading-base);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    anchor-name: --language-switcher;
+
+    &:hover {
+      background-color: color-mix(
+        in srgb,
+        var(--color-accent) 12%,
+        var(--color-secondary)
+      );
+    }
+  }
+
+  .language-switcher__menu {
+    inset: auto;
+    margin: var(--space-2) 0 0;
+
+    position-anchor: --language-switcher;
+    position-area: bottom span-left;
+    position-try-fallbacks: flip-block;
+
+    width: var(--size-menu-dropdown);
+    padding: var(--space-1-5);
+    border: var(--border-hairline);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-secondary);
+    box-shadow: var(--shadow-xl);
+
+    opacity: 0;
+    translate: 0 calc(-1 * var(--space-1));
+    transition:
+      opacity 0.15s ease-out,
+      translate 0.15s ease-out,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+
+    &:popover-open {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    a {
+      display: block;
+      padding: var(--space-2-5) var(--space-4);
+      border-radius: var(--radius-lg);
+      font-size: var(--text-base);
+      line-height: var(--leading-base);
+      color: var(--color-text-secondary);
+      transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+
+      &:hover {
+        background-color: color-mix(
+          in srgb,
+          var(--color-accent) 10%,
+          transparent
+        );
+        color: var(--color-text-primary);
+      }
+
+      &[aria-current="page"] {
+        color: var(--color-text-primary);
+      }
+    }
+  }
+
+  @starting-style {
+    .language-switcher__menu:popover-open {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--space-1));
+    }
+  }
+
+  @supports not (position-anchor: --language-switcher) {
+    .language-switcher__menu {
+      position: fixed;
+      inset-block-start: 3.75rem;
+      inset-inline-end: var(--space-6);
+      margin: 0;
+
+      @media (min-width: 768px) {
+        inset-inline-end: var(--space-12);
+      }
+    }
+  }
+</style>

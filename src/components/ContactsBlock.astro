@@ -40,3 +40,74 @@ const panelId = "contacts-panel";
   </div>
 </nav>
 
+<style>
+  .contacts {
+    display: flex;
+  }
+
+  .contacts__trigger {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-hairline);
+    border-radius: var(--radius-full);
+    background-color: var(--color-secondary);
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    anchor-name: --contacts;
+  }
+
+  .contacts__panel {
+    inset: auto;
+    margin: 0 0 var(--space-2);
+
+    position-anchor: --contacts;
+    position-area: top span-left;
+    position-try-fallbacks: flip-block;
+
+    width: var(--size-menu-panel);
+    padding: var(--space-4);
+    border: var(--border-hairline);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-secondary);
+    box-shadow: var(--shadow-lg);
+
+    & > * + * {
+      margin-block-start: var(--space-4);
+    }
+
+    p {
+      margin-block-end: var(--space-1);
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+
+    a {
+      color: var(--color-text-primary);
+
+      &:hover {
+        color: var(--color-accent);
+      }
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+  }
+
+  @supports not (position-anchor: --contacts) {
+    .contacts__panel {
+      position: fixed;
+      inset-block-end: 5.5rem;
+      inset-inline-end: var(--space-6);
+      margin: 0;
+
+      @media (min-width: 768px) {
+        inset-inline-end: var(--space-12);
+      }
+    }
+  }
+</style>
+
