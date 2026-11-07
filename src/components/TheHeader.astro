@@ -1,6 +1,7 @@
 ---
 import Navigation from "./Navigation.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
+import MobileMenu from "./MobileMenu.astro";
 import { href, localizePath, useTranslations } from "../i18n/index.js";
 
 const { lang, path } = Astro.props;
@@ -32,6 +33,8 @@ const { t } = useTranslations(lang);
       <a class="button header__resume" href={t("resume")}>
         {t("nav.resume")}
       </a>
+
+      <MobileMenu lang={lang} path={path} />
     </div>
   </div>
 </header>

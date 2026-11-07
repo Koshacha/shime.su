@@ -1,0 +1,53 @@
+---
+import { href, localizePath, useTranslations } from "../i18n/index.js";
+import { activeNavigationPath, navigationItems } from "../data/navigation.js";
+
+const { lang, path } = Astro.props;
+const { t } = useTranslations(lang);
+
+/*
+ * The menu is a popover: the burger carries `popovertarget`, the full-screen
+ * `<nav>` is the popover itself. The browser handles opening, light-dismiss
+ * (click outside), closing with Esc and focus management, so the component
+ * ships no client-side JavaScript at all.
+ */
+const menuId = "mobile-menu";
+
+const current = activeNavigationPath(path);
+---
+
+<button
+  type="button"
+  class="header__burger"
+  popovertarget={menuId}
+  aria-label={t("nav.menu")}
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <line x1="4" x2="20" y1="6" y2="6"></line>
+    <line x1="4" x2="20" y1="12" y2="12"></line>
+    <line x1="4" x2="20" y1="18" y2="18"></line>
+  </svg>
+</button>
+
+<nav id={menuId} popover class="mobile-menu" aria-label={t("nav.menu")}>
+  {
+    navigationItems.map((item) => (
+      <a
+        href={href(localizePath(item.path, lang))}
+        aria-current={item.path === current ? "page" : undefined}
+      >
+        {t(`nav.${item.key}`)}
+      </a>
+    ))
+  }
+</nav>

@@ -7,6 +7,7 @@ export default {
     me: "Profile",
     resume: "Download CV",
     posts: "Posts",
+    menu: "Menu",
   },
   footer: {
     "back-to-top": "Back to top",

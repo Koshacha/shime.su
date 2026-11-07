@@ -1,24 +1,17 @@
 ---
-import { href, localizePath, stripLocale, useTranslations } from "../i18n/index.js";
+import { href, localizePath, useTranslations } from "../i18n/index.js";
+import { activeNavigationPath, navigationItems } from "../data/navigation.js";
 
 const { lang, path } = Astro.props;
 const { t } = useTranslations(lang);
 
-// Navigation entries mirror the source `navigation: true` content pages.
-const items = [
-  { key: "home", path: "/" },
-  { key: "cases", path: "/cases" },
-  { key: "experience", path: "/experience" }
-];
-
-const stripped = stripLocale(path).replace(/\/$/, "") || "/";
-const current = stripped.startsWith("/cases") ? "/cases" : stripped;
+const current = activeNavigationPath(path);
 ---
 
 <nav class="navigation">
   <ul>
     {
-      items.map((item) => (
+      navigationItems.map((item) => (
         <li>
           <a
             href={href(localizePath(item.path, lang))}

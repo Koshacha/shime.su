@@ -44,6 +44,100 @@
 }
 
 /*
+ * Mobile menu, built on the native Popover API.
+ *
+ * Trigger: a `p-2` secondary pill with the burger icon, shown only below the
+ * `md` breakpoint (where the desktop navigation is hidden). Menu: a
+ * full-screen `bg-neutral-900/95` sheet with `px-12 py-3` pill links stacked
+ * in the centre, like the mobile menu of the source project.
+ *
+ * Only `:popover-open` switches the menu to `display: flex`; the closed state
+ * must keep the UA `display: none`, which also lets the fade-out transition
+ * (`display`/`overlay`) work without any JavaScript.
+ */
+.header__burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+  color: var(--color-text-secondary);
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+
+  svg {
+    width: var(--text-xl);
+    height: var(--text-xl);
+  }
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.mobile-menu {
+  /* A popover is `position: fixed; inset: 0; margin: auto` with a small
+     max-size by default; the menu instead covers the whole viewport. */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-8) var(--space-4);
+  border: 0;
+  background-color: color-mix(
+    in srgb,
+    var(--color-neutral-900) 95%,
+    transparent
+  );
+  backdrop-filter: blur(4px);
+
+  opacity: 0;
+  transition:
+    opacity 0.2s ease-out,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    opacity: 1;
+  }
+
+  a {
+    display: inline-block;
+    padding: var(--space-3) var(--space-12);
+    border-radius: var(--radius-full);
+    background-color: var(--color-text-primary);
+    color: var(--color-primary);
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+    text-align: center;
+  }
+}
+
+/* the first frame the popover is painted in, before it fades in */
+@starting-style {
+  .mobile-menu:popover-open {
+    opacity: 0;
+  }
+}
+
+/* The sheet covers the page while it is open, so the page behind it must not
+   scroll: a CSS-only alternative to a scroll lock script. */
+body:has(.mobile-menu:popover-open) {
+  overflow: hidden;
+}
+
+/*
  * Language dropdown, rebuilt on the native Popover API.
  *
  * Trigger: a `px-3.5 py-1.5 rounded-full bg-secondary` pill showing the code

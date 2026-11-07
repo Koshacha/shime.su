@@ -7,6 +7,7 @@ export default {
     me: "Обо мне",
     resume: "Скачать резюме",
     posts: "Посты",
+    menu: "Меню",
   },
   footer: {
     "back-to-top": "Наверх",
