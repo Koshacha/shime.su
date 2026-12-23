@@ -3,6 +3,11 @@ import TheHeader from "../components/TheHeader.astro";
 import TheFooter from "../components/TheFooter.astro";
 import { decodePath, getLocale, locales, normalizePath } from "../i18n/index.js";
 import { site } from "../data/site.js";
+import { ROBOTS_NOINDEX, type Locale, type PageSeo } from "../seo/index";
+import {
+  serializeStructuredData,
+  type StructuredDataGraph,
+} from "../seo/structured-data";
 import "../styles/global.css";
 
 const {
@@ -14,6 +19,19 @@ const {
   // Mirrors the Nuxt layouts: "main" (home), "default", "content" (case
   // pages) and "error". Only affects the static page shell CSS.
   layout = "default",
+  seo,
+  structuredData,
+  noindex = false,
+}: {
+  title: string;
+  description?: string;
+  lang?: Locale;
+  path?: string;
+  showFooter?: boolean;
+  layout?: string;
+  seo?: PageSeo;
+  structuredData?: StructuredDataGraph;
+  noindex?: boolean;
 } = Astro.props;
 
 // Pages do not need to derive the language or the URL themselves: both come
@@ -21,6 +39,23 @@ const {
 // first and fall back to the locale prefix of the requested URL.
 const lang = locales.includes(langProp) ? langProp : getLocale(Astro);
 const currentPath = normalizePath(path ?? decodePath(Astro.url.pathname));
+
+// `noindex` pages never emit a canonical or hreflang links, even if a seo
+// object was passed by mistake.
+const isNoindex = noindex || seo?.noindex === true;
+const robots = isNoindex ? ROBOTS_NOINDEX : seo?.robots;
+const canonical = isNoindex ? undefined : seo?.canonical;
+const alternates = isNoindex ? [] : (seo?.alternates ?? []);
+const ogType = seo?.type ?? "website";
+const ogSiteName = seo?.siteName;
+const ogLocale = seo?.locale;
+const ogLocaleAlternate = seo?.localeAlternate;
+// One connected @graph per page. Noindex pages never emit JSON-LD, even if a
+// graph was passed by mistake.
+const structuredDataJson =
+  !isNoindex && structuredData
+    ? serializeStructuredData(structuredData)
+    : undefined;
 ---
 
 <!doctype html>
@@ -30,7 +65,41 @@ const currentPath = normalizePath(path ?? decodePath(Astro.url.pathname));
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    {robots && <meta name="robots" content={robots} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      alternates.map((alternate) => (
+        <link
+          rel="alternate"
+          hreflang={alternate.hreflang}
+          href={alternate.href}
+        />
+      ))
+    }
     <meta name="yandex-verification" content={site.yandexVerification} />
+
+    <!-- TODO(favicon): add favicon, apple-touch-icon and web manifest links here once the assets are ready. -->
+
+    <meta property="og:type" content={ogType} />
+    {ogSiteName && <meta property="og:site_name" content={ogSiteName} />}
+    {ogLocale && <meta property="og:locale" content={ogLocale} />}
+    {
+      ogLocaleAlternate && (
+        <meta property="og:locale:alternate" content={ogLocaleAlternate} />
+      )
+    }
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <!-- TODO(og-image): add default 1200x630 Open Graph and Twitter image meta tags here once the share image exists. -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    {
+      structuredDataJson && (
+        <script type="application/ld+json" set:html={structuredDataJson} />
+      )
+    }
     <!-- The body copy uses the Medium face of PP Neue Montreal, so it is the
          one worth preloading (see `src/styles/fonts.css`). -->
     <link

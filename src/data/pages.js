@@ -3,23 +3,23 @@
 export const pages = {
   ru: {
     home: {
-      title: "Илья Мазунин – Frontend-разработчик",
+      title: "Илья Мазунин — Frontend-разработчик на Vue.js и Nuxt",
       description:
-        "Привет! Я Илья — фронтенд-разработчик. Делаю штуки и обожаю Vue.js и Nuxt.",
+        "Портфолио Ильи Мазунина, frontend-разработчика на Vue.js и Nuxt: интерфейсы, SPA и корпоративные сайты. Проекты, опыт работы, навыки и контакты.",
       text: "Привет! Я Илья — фронтенд-разработчик. Делаю штуки и обожаю Vue.js и Nuxt.",
     },
     cases: {
-      title: "Проекты",
+      title: "Проекты и кейсы Ильи Мазунина — frontend-разработка",
       description:
-        "Ознакомьтесь с моим портфолио и оцените опыт фронтенд-разработчика.",
+        "Кейсы Ильи Мазунина: сайты, SPA, Telegram- и Discord-боты на Vue.js, Nuxt, React и NestJS. Описание задач, стека и результатов каждого проекта.",
     },
     experience: {
-      title: "История трудоустройства",
+      title: "Опыт работы Ильи Мазунина — frontend-разработка",
       description:
-        "Мой опыт работы веб-разработчиком в разных компаниях и проектах",
+        "Опыт работы Ильи Мазунина в веб-разработке: компании, проекты и задачи — от вёрстки и CMS до современных SPA на Vue.js, Nuxt и React.",
     },
     me: {
-      title: "Обо мне",
+      title: "Обо мне — Илья Мазунин",
       description: "",
       sections: [
         { heading: "Обо мне", body: "Раздел в разработке" },
@@ -68,23 +68,23 @@ export const pages = {
   },
   en: {
     home: {
-      title: "Ilya Mazunin – Vue.js Developer",
+      title: "Ilya Mazunin — Vue.js & Nuxt Frontend Developer",
       description:
-        "Middle Frontend Developer showcasing my passion for programming and web development through interesting projects. Explore my portfolio today!",
+        "Portfolio of Ilya Mazunin, a frontend developer focused on Vue.js and Nuxt. Selected web projects, case studies, work experience and contact details.",
       text: "Hello! I am a frontend developer with a strong focus on Vue.js and Nuxt.",
     },
     cases: {
-      title: "Projects",
+      title: "Ilya Mazunin — Frontend Projects & Case Studies",
       description:
-        "Explore my portfolio showcasing a dynamic tech stack. Experience the expertise of a frontend developer dedicated to innovative web solutions.",
+        "Case studies by Ilya Mazunin: websites, SPAs, Telegram and Discord bots built with Vue.js, Nuxt, React and NestJS. Goals, tech stack and results.",
     },
     experience: {
-      title: "Experience",
+      title: "Work Experience — Ilya Mazunin",
       description:
-        "Experience the expertise of a frontend developer dedicated to innovative web solutions.",
+        "Work experience of Ilya Mazunin in web development: companies, projects and tasks, from markup and CMS to modern SPAs with Vue.js, Nuxt and React.",
     },
     me: {
-      title: "About Me",
+      title: "About Me — Ilya Mazunin",
       description: "",
       sections: [{ heading: "About Me", body: "Work in progress" }],
       hiddenSections: [

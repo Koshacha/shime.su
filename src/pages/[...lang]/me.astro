@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import AboutPageContent from "../../components/pages/AboutPageContent.astro";
 import { pages } from "../../data/pages.js";
 import { getLocale, localeStaticPaths } from "../../i18n/index.js";
+import { buildNoindexSeo } from "../../seo/index";
 
 // One route serves both locales: "/me" (ru) and "/en/me" (en).
 export function getStaticPaths() {
@@ -11,8 +12,19 @@ export function getStaticPaths() {
 
 const lang = getLocale(Astro);
 const meta = pages[lang].me;
+const seo = buildNoindexSeo({
+  lang,
+  title: meta.title,
+  description: meta.description,
+});
 ---
 
-<BaseLayout title={meta.title} description={meta.description} lang={lang}>
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  seo={seo}
+  noindex
+  lang={lang}
+>
   <AboutPageContent lang={lang} />
 </BaseLayout>

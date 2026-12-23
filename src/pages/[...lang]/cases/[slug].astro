@@ -3,37 +3,78 @@ import { getCollection, render } from "astro:content";
 import { slugify } from "../../../shared/utils";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getLocale, localeParam, locales } from "../../../i18n/index.js";
+import { buildRouteSeo } from "../../../seo/index";
+import { buildCaseStructuredData } from "../../../seo/structured-data";
 
 // Case entries are stored per locale, and one route serves all of them:
-//   /cases/<file name> (ru) and /en/cases/<file name> (en).
+//   /cases/<slug> (ru) and /en/cases/<slug> (en), where <slug> is the
+//   slugified entry id (file name).
 export async function getStaticPaths() {
   const collections = { ru: "casesRu", en: "casesEn" };
-  const perLocale = await Promise.all(
-    locales.map(async (lang) => ({
-      lang,
-      entries: await getCollection(collections[lang]),
-    }))
-  );
+  const entriesByLocale = {};
+  for (const lang of locales) {
+    entriesByLocale[lang] = await getCollection(collections[lang]);
+  }
 
-  return perLocale.flatMap(({ lang, entries }) =>
-    entries.map((entry) => ({
-      params: { lang: localeParam(lang), slug: slugify(entry.id) },
-      props: { entry },
-    }))
+  const slugsByLocale = {};
+  for (const lang of locales) {
+    slugsByLocale[lang] = new Set(
+      entriesByLocale[lang].map((entry) => slugify(entry.id))
+    );
+  }
+
+  return locales.flatMap((lang) =>
+    entriesByLocale[lang].map((entry) => {
+      const slug = slugify(entry.id);
+      return {
+        params: { lang: localeParam(lang), slug },
+        props: {
+          entry,
+          availableLocales: locales.filter((other) =>
+            slugsByLocale[other].has(slug)
+          ),
+        },
+      };
+    })
   );
 }
 
 const lang = getLocale(Astro);
-const { entry } = Astro.props;
+const { entry, availableLocales = [lang] } = Astro.props;
 const { Content } = await render(entry);
 
+const slug = slugify(entry.id);
 const title = entry.data.title;
+const metaTitle =
+  lang === "en"
+    ? `${title} — case study by Ilya Mazunin`
+    : `${title} — кейс Ильи Мазунина`;
 const description = entry.data.seoDescription ?? entry.data.description ?? "";
+const seo = buildRouteSeo({
+  lang,
+  routePath: `/cases/${slug}`,
+  title: metaTitle,
+  description,
+  type: "article",
+  langs: availableLocales,
+});
+const structuredData = buildCaseStructuredData({
+  lang,
+  slug,
+  title,
+  description,
+  image: entry.data.image,
+  datePublished: entry.data.datePublished,
+  dateModified: entry.data.dateModified,
+  tags: entry.data.tags,
+});
 ---
 
 <BaseLayout
-  title={title}
+  title={metaTitle}
   description={description}
+  seo={seo}
+  structuredData={structuredData}
   lang={lang}
   layout="content"
 >

@@ -1,7 +1,7 @@
 ---
 title: Сайт для B2B-агентства
 description: Корпоративный сайт для компании, предоставляющей услуги аутсорсинга бизнес-процессов.
-seoDescription: Сайт-визитка для B2B-агентства Anvoria, разработанный на Nuxt.js. Проект включает в себя страницы услуг, тарифы, форму обратной связи с интеграцией Telegram и сохранением лидов в MongoDB.
+seoDescription: "Корпоративный сайт для B2B-агентства Anvoria на Nuxt.js: страницы услуг, тарифы, форма обратной связи с интеграцией Telegram и сохранением лидов в MongoDB."
 year: 2025
 sort: 1
 layout: project
@@ -15,6 +15,8 @@ icons:
 published: true
 color: "#1A4EFF"
 image: /image/hhholographic.png
+datePublished: 2026-12-23
+dateModified: 2026-12-23
 ---
 
 # Сайт для B2B-агентства

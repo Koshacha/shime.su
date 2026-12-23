@@ -2,16 +2,20 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { pages } from "../data/pages.js";
 import { useTranslations } from "../i18n/index.js";
+import { buildNoindexSeo } from "../seo/index";
 
 // A static Astro project produces a single 404 page, so it uses the
 // default locale (Russian) content from the source error page.
 const lang = "ru";
 const meta = pages[lang].notFound;
 const { t } = useTranslations(lang);
+const seo = buildNoindexSeo({ lang, title: meta.title });
 ---
 
 <BaseLayout
   title={meta.title}
+  seo={seo}
+  noindex
   lang={lang}
   path="/404"
   layout="error"

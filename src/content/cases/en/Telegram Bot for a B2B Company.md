@@ -1,7 +1,7 @@
 ---
 title: Telegram Bot for a B2B Company
 description: A multifunctional bot to automate interactions with clients and partners.
-seoDescription: A Telegram bot for a B2B company, developed with NestJS and Telegraf.js. The project features a modular architecture, interactive wizards, an admin panel, and CI/CD using Docker and Drone.
+seoDescription: "Telegram bot for a B2B company built with NestJS and Telegraf.js, featuring a modular architecture, interactive wizards, an admin panel and Docker/Drone CI/CD."
 year: 2025
 sort: 2
 layout: project
@@ -13,6 +13,8 @@ icons:
   - devicon:docker
 published: true
 image: /image/tg-bot.jpg
+datePublished: 2026-12-23
+dateModified: 2026-12-23
 ---
 
 # Telegram Bot for a B2B Company

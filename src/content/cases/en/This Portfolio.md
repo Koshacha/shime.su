@@ -1,7 +1,7 @@
 ---
 title: This Portfolio Website
 description: My current portfolio website, built with Nuxt and Tailwind CSS.
-seoDescription: This portfolio website is developed on Nuxt using TypeScript. It showcases my skills and projects, and also serves as a platform for experimenting with new technologies.
+seoDescription: "Portfolio website built with Nuxt and TypeScript to showcase skills and projects while experimenting with new web technologies. A case study by Ilya Mazunin."
 year: 2024
 sort: 1
 layout: project
@@ -12,6 +12,8 @@ icons:
   - devicon:vuejs
   - devicon:tailwindcss
   - devicon:typescript
+datePublished: 2026-12-23
+dateModified: 2026-12-23
 ---
 
 # This Portfolio Website

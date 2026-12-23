@@ -2,9 +2,7 @@
 title: Приложение для просмотра истории домена
 description: Приложение для Electron, которое принимает список доменных имен и
   проверяет их историю в веб-архиве на наличие ошибок, редиректов и т.д.
-seoDescription: Приложение было создано с помощью Electron, я использовал jQuery
-  для добавления интерактивности в интерфейс, а Bootstrap использовался для
-  стилизации.
+seoDescription: "Desktop-приложение на Electron для проверки истории доменов в веб-архиве: ошибки, редиректы и другие особенности. Интерфейс — jQuery и Bootstrap."
 year: 2020
 sort: 0
 published: true
@@ -15,6 +13,8 @@ icons:
   - devicon:electron
   - devicon:jquery
   - devicon:bootstrap
+datePublished: 2026-12-23
+dateModified: 2026-12-23
 ---
 
 # Приложение для просмотра истории домена

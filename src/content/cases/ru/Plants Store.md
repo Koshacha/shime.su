@@ -1,7 +1,7 @@
 ---
 title: Сайт магазина растений
 description: Сайт для магазина растений, созданный с помощью Vue.js
-seoDescription: Сайт для магазина растений, созданный с помощью Vue.js
+seoDescription: "Демонстрационный сайт магазина растений, собранный на Vue.js, TypeScript и Tailwind CSS на основе стартера vitesse-lite. Кейс Ильи Мазунина."
 year: 2024
 sort: 2
 layout: project
@@ -13,6 +13,8 @@ icons:
   - devicon:vuejs
   - devicon:typescript
   - devicon:tailwindcss
+datePublished: 2026-12-23
+dateModified: 2026-12-23
 ---
 
 # Сайт магазина растений

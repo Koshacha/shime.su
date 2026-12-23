@@ -1,9 +1,7 @@
 ---
 title: Phone DB Explorer
 description: An React.js SPA CRUD, for a MySQL phone database.
-seoDescription: An React.js SPA, which could be used to explore MySQL phone
-  number database, make edits to it - for example, mark numbers as viewed and so
-  on.
+seoDescription: "React.js SPA for exploring a MySQL phone number database: search and browse records, edit entries and mark numbers as viewed. A case study by Ilya Mazunin."
 year: 2020
 sort: 1
 layout: project
@@ -16,6 +14,8 @@ icons:
   - devicon:react
   - devicon:mysql
   - devicon:bootstrap
+datePublished: 2026-12-23
+dateModified: 2026-12-23
 ---
 
 # Phone DB Explorer

@@ -1,7 +1,7 @@
 ---
 title: Телеграм-бот для B2B-компании
 description: Многофункциональный бот для автоматизации взаимодействия с клиентами и партнерами.
-seoDescription: Телеграм-бот для B2B-компании, разработанный на NestJS и Telegraf.js. Проект включает модульную архитектуру, интерактивные сценарии (wizards), админ-панель и CI/CD на Docker и Drone.
+seoDescription: "Телеграм-бот для B2B-компании на NestJS и Telegraf.js: модульная архитектура, интерактивные сценарии, админ-панель и CI/CD на Docker и Drone."
 year: 2025
 sort: 2
 layout: project
@@ -13,6 +13,8 @@ icons:
   - devicon:docker
 published: true
 image: /image/tg-bot.jpg
+datePublished: 2026-12-23
+dateModified: 2026-12-23
 ---
 
 # Телеграм-бот для B2B-компании

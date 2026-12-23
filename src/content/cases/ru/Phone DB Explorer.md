@@ -1,9 +1,7 @@
 ---
 title: CRUD телефонной базы
 description: React.js SPA CRUD, для базы данных телефонов MySQL.
-seoDescription: React.js SPA, с помощью которого можно исследовать телефонную
-  базу данных MySQL. базу данных телефонных номеров MySQL, вносить в нее правки
-  - например, отмечать номера как просмотренные и т.д. далее.
+seoDescription: "React.js SPA для базы данных телефонных номеров MySQL: поиск и просмотр записей, редактирование и отметка номеров как просмотренных. Кейс Ильи Мазунина."
 year: 2020
 sort: 1
 tags:
@@ -16,6 +14,8 @@ icons:
   - devicon:react
   - devicon:mysql
   - devicon:bootstrap
+datePublished: 2026-12-23
+dateModified: 2026-12-23
 ---
 
 # Проводник для телефонной базы

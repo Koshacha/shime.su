@@ -7,6 +7,8 @@ import mdx from "@astrojs/mdx";
 //   RU: /, /cases, /cases/<case>, /experience, /me, /posts
 //   EN: /en, /en/cases, /en/cases/<case>, /en/experience, /en/me, /en/posts
 export default defineConfig({
+  site: "https://shime.su",
+
   i18n: {
     defaultLocale: "ru",
     locales: ["ru", "en"],

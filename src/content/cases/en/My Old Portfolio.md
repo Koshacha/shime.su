@@ -1,7 +1,7 @@
 ---
 title: Portfolio Website (Svelte)
 description: Website on Svelte using SSG and TypeScript, to show the world my portfolio and gained experience as a frontend developer.
-seoDescription: Website on Svelte using SSG and TypeScript, to show the world my portfolio and gained experience as a frontend developer.
+seoDescription: "Portfolio website built with Svelte, SSG and TypeScript to showcase projects and skills, with Markdown posts and image optimization. Case study by Ilya Mazunin."
 year: 2023
 sort: 3
 layout: project
@@ -11,6 +11,8 @@ icons:
   - devicon:svelte
   - devicon:typescript
   - devicon:tailwindcss
+datePublished: 2026-12-23
+dateModified: 2026-12-23
 ---
 
 # Portfolio Website (Svelte)

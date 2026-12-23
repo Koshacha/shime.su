@@ -1,9 +1,7 @@
 ---
 title: Сайт-портфолио
 description: Сайт на Svelte с использованием SSG и TypeScript.
-seoDescription: Сайт на Svelte с использованием SSG и TypeScript, чтобы
-  показать миру мое портфолио и накопленный опыт в качестве
-  фронтенд-разработчика.
+seoDescription: "Портфолио-сайт на Svelte с SSG и TypeScript — проект, в котором Илья Мазунин собрал работы и опыт фронтенд-разработчика в одном месте."
 year: 2023
 sort: 3
 layout: project
@@ -13,6 +11,8 @@ icons:
   - devicon:svelte
   - devicon:typescript
   - devicon:tailwindcss
+datePublished: 2026-12-23
+dateModified: 2026-12-23
 ---
 
 # Сайт-портфолио (старый)

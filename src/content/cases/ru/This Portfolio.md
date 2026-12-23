@@ -1,7 +1,7 @@
 ---
 title: Этот сайт-портфолио
 description: Мой текущий сайт-портфолио, созданный с использованием Nuxt и Tailwind CSS.
-seoDescription: Этот сайт-портфолио разработан на Nuxt с использованием TypeScript. Он демонстрирует мои навыки и проекты, а также служит площадкой для экспериментов с новыми технологиями.
+seoDescription: "Портфолио-сайт на Nuxt и TypeScript: демонстрация навыков и проектов, а также площадка для экспериментов с новыми технологиями. Кейс Ильи Мазунина."
 year: 2024
 sort: 1
 layout: project
@@ -12,6 +12,8 @@ icons:
   - devicon:vuejs
   - devicon:tailwindcss
   - devicon:typescript
+datePublished: 2026-12-23
+dateModified: 2026-12-23
 ---
 
 # Этот сайт-портфолио

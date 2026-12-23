@@ -3,6 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import HomePageContent from "../../components/pages/HomePageContent.astro";
 import { pages } from "../../data/pages.js";
 import { getLocale, localeStaticPaths } from "../../i18n/index.js";
+import { buildRouteSeo } from "../../seo/index";
+import { buildHomeStructuredData } from "../../seo/structured-data";
 
 // One route serves the home page of both locales:
 //   ru -> "/", en -> "/en".
@@ -12,11 +14,23 @@ export function getStaticPaths() {
 
 const lang = getLocale(Astro);
 const meta = pages[lang].home;
+const seo = buildRouteSeo({
+  lang,
+  routePath: "/",
+  title: meta.title,
+  description: meta.description,
+});
+const structuredData = buildHomeStructuredData({
+  lang,
+  description: meta.description,
+});
 ---
 
 <BaseLayout
   title={meta.title}
   description={meta.description}
+  seo={seo}
+  structuredData={structuredData}
   lang={lang}
   layout="main"
 >

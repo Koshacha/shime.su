@@ -1,7 +1,7 @@
 ---
 title: Website for B2B Agency Anvoria
 description: A corporate website for a company providing business process outsourcing services.
-seoDescription: A portfolio website for the B2B agency Anvoria, developed with Nuxt.js. The project includes service pages, pricing, a contact form with Telegram integration, and lead storage in MongoDB.
+seoDescription: "Website for the B2B agency Anvoria built with Nuxt.js: service pages, pricing, a contact form with Telegram integration and lead storage in MongoDB."
 year: 2025
 sort: 1
 layout: project
@@ -15,6 +15,8 @@ icons:
 published: true
 link: https://anvoria.ru
 image: /image/hhholographic.png
+datePublished: 2026-12-23
+dateModified: 2026-12-23
 ---
 
 # Website for B2B Agency Anvoria
